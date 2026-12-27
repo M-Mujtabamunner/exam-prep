@@ -713,6 +713,338 @@ assert ax.get_xlabel()=="Experience" and ax.get_ylabel()=="Salary", "x is Experi
 assert ax.get_legend() is not None and ax.get_legend().get_title().get_text()=="Department", 'Add hue="Department"'`]]
 };
 
+/* The paper, word for word (its own spellings kept) */
+const PAPER={
+q1:R`Q1. Given below is a matix. Compute column wise mean and standard deviation (SD).
+Broadcast through columns using (value – Mean)/SD.
+Compute Transpose of the matrix
+Compute Inverse of the matrix
+
+M = [ 11   8  17  19
+      15  12  17   9
+      11  14   7  11
+      15  15  12   9
+       8  12  12   7 ]`,
+q2:R`Q2. Create two arrays using np.arange(start, end, step). Each array contains 10 elements. Then add these two arrays into a new one. Finally, print all three arrays.`,
+q3:R`Q3. Using np.random.randint(start, end, size) create two arrays.
+A: an array with size of 15 and start is 10 and end is 100.
+B: an array with size of 15 and start is 20 and end is 90.
+You need to do the following.
+I. Compute mean, sum, min and max for each of the array and print them.
+II. Subtract mean of each array from the array and print them.
+Add both the original arrays.`,
+q4:R`Q4. Create two 3x3 matrices using np.random.randint(start, end, 9).resahpe(3,3).
+Print the following.
+I. Sum of both the matrices.
+II. Difference of both the matrices
+III. Product of both the matrices.
+IV. Compute Transpose for the product.
+V. Compute inverse for the product.
+Transpose =matrix.T
+Inverse = np.linlag.inv(matrix)`,
+q5:R`Q5. Given is the data file named ‘kk’.
+Upload the file in python using pandas
+Show the first 5 rows
+Show the last 10 rows
+Show the detail of all variables in the data
+Check if there is any missing value.
+If there are any missing value remove them.`,
+q6:R`Q6. Compute mean, standard deviation for salary for male and female.
+Compute frequency and percentage for Gender, department and Education
+Compute correlation for all the quantitative variables.
+Compute Regression taking salary as a dependent variable and rest of the quantitative variables as independent variables.`,
+q7:R`Q7a. Create an array using np.arange(1,11) and np.arnage(5,15) and then develop scatter diagram and plot for them.
+Provide xlable x
+Provide ylabel y
+
+Q7b. Using the same data, draw a line.
+
+Q7c. Produce a heatmap for the following five variables
+a = np.random.randint(5,15,100)
+b= np.random.randint(2,20,100)
+c = np.random.randint(8,90,100)
+Create a heatmap using matplotlib
+Create a heatmap using seaborn`,
+q8:R`Q8. Using the following code produce the data and then construct bar diagram using matplotlib.
+import random
+genders = random.choices(["Male", "Female"],weights = [4,8], k=120)`,
+q9:R`Q9. Using any of the libraries (matplotlib, seaborn) do the following.
+I. Develop bar diagram for all qualitative variables.
+II. Construct histogram for all quantitative variables.
+III. Using pairplot, develop a graph among all quantitative features.
+IV. Develop a scatter diagram between salary and performance.
+V. Develop a scatter diagram between salary and performance for both the gender on one graph.
+VI. For V, add regression line to the graph.
+VII. Produce a heatmap among all quantitative variables.`
+};
+/* code that is printed on the paper next to the questions */
+const GIVEN={
+q6:[['Regression (given on the paper)',R`import pandas as pd
+import statsmodels.api as sm
+# Select only quantitative variables
+quant_df = df.select_dtypes(include='number')
+# Separate IV and DV
+X = quant_df.drop(columns=['Salary'])
+y = quant_df['Salary']
+# Add constant and run regression
+X = sm.add_constant(X)
+model = sm.OLS(y, X).fit()
+print(model.summary())`],['Correlation (given on the paper)',R`Corr_matrix= df.corr(numeric_only=True)
+# Or
+quant_df = df.select_dtypes(include=['int64', 'float64'])
+corr_matrix = quant_df.corr()`]],
+q8:[['Bar Diagram (given on the paper)',R`import random
+genders = random.choices(["Male", "Female"],weights = [4,8], k=50)
+genders=pd.Series(genders)
+count=genders.value_counts()
+plt.bar(count.index,count.values)`]]
+};
+/* which line of the paper each solution step answers */
+const PARTS={
+q1:['Given below is a matix (first type it in)','Compute column wise mean and standard deviation (SD)','Broadcast through columns using (value – Mean)/SD','Compute Transpose of the matrix','Compute Inverse of the matrix'],
+q2:['Create two arrays using np.arange(start, end, step), 10 elements each','Add these two arrays into a new one. Print all three arrays'],
+q3:['Create arrays A and B','I. Compute mean, sum, min and max for each array and print them','II. Subtract mean of each array from the array and print them','Add both the original arrays'],
+q4:['Create two 3x3 matrices','I. Sum and II. Difference of both the matrices','III. Product of both the matrices','IV. Transpose for the product and V. Inverse for the product'],
+q5:['Upload the file in python using pandas','Show the first 5 rows. Show the last 10 rows','Show the detail of all variables in the data','Check if there is any missing value','If there are any missing value remove them'],
+q6:['Before starting: load and clean the data','Mean, standard deviation for salary for male and female','Frequency and percentage for Gender, department and Education','Correlation for all the quantitative variables','Regression: salary dependent, other quantitative variables independent','Extra: how to read the regression result'],
+q7:['Q7a. Scatter diagram with xlabel x and ylabel y','Q7b. Using the same data, draw a line','Q7c. The five variables','Q7c. Create a heatmap using matplotlib','Q7c. Create a heatmap using seaborn'],
+q8:['Produce the data with the given code','Needed before counting: make it a Series and count','Construct bar diagram using matplotlib'],
+q9:['Before starting: load the data','I. Bar diagram for all qualitative variables','II. Histogram for all quantitative variables','III. Pairplot among all quantitative features','IV. Scatter diagram between salary and performance','V. The same for both genders on one graph','VI. For V, add regression line','VII. Heatmap among all quantitative variables']
+};
+/* things that confuse beginners */
+const CONFUSE={
+q1:[['axis=0 or axis=1?','<code>axis=0</code> goes down, giving one answer per <b>column</b>. "Column wise" in the question means <code>axis=0</code>.'],['Why is there no real inverse?','Count rows and columns: 5 and 4. Not equal, so <code>inv</code> fails. <code>pinv</code> is the closest thing to an inverse.'],['What is <code>try / except</code>?','"Try this line; if it gives an error, do the other thing instead of stopping." It is only there to show the error. You may skip it and write just <code>pinv</code> with a comment.'],['What is <code>\\n</code> and <code>.round(3)</code>?','<code>\\n</code> means "start a new line". <code>.round(3)</code> keeps 3 decimals.'],['( ) or [ ]?','Round brackets run a command: <code>mean()</code>. Square brackets make lists and pick items.']],
+q2:[['Why end = 11 for 1 to 10?','arange stops <b>before</b> the end. To include 10, write 11.'],['<code>a + b</code> does not join them','It adds position by position. The result still has 10 numbers, not 20.'],['What is <code>len</code>?','Length: how many items. Use it to prove each array has 10.']],
+q3:[['start, end, size','The first two say <b>which numbers</b> are allowed, the third says <b>how many</b>. <code>(10, 100, 15)</code> = 15 numbers between 10 and 99.'],['My numbers differ from the screen next to me','Correct, they are random. That is not a mistake.'],['What is <code>for name, arr in [("A", A), ("B", B)]</code>?','The loop runs twice. First time name is "A" and arr is A, second time "B" and B. You may instead print each one on its own line.'],['"Subtract mean" and then "add original"','Keep A and B unchanged. Save the subtracted ones under new names.']],
+q4:[['<code>*</code> or <code>@</code>?','For a "product of matrices" use <code>@</code>.'],['reshape(3,3)','9 numbers become 3 rows of 3. It only works if the count is exactly 9.'],['resahpe and linlag','Spelling mistakes on the paper. Typing them gives an error. Write <code>reshape</code> and <code>linalg</code>.'],['"Singular matrix" error','The determinant is 0, so there is no inverse. Run again to get new random numbers.']],
+q5:[['df, pd: what are these?','<code>pd</code> is the short name for pandas. <code>df</code> is just the name we give the table.'],['info() and describe()','<code>info()</code> = what kind of columns and how many filled. <code>describe()</code> = averages, smallest, largest.'],['<code>.T</code> after describe','Only turns the result sideways so it is easier to read.'],['dropna() "did not work"','You must store it: <code>df = df.dropna()</code>.']],
+q6:[['df["Salary"] or df[["Salary"]]?','One pair of brackets = one column. Two pairs = a small table with that column.'],['Dependent or independent?','Dependent (y) is what you predict: Salary. Independent (X) are the helpers: the other number columns.'],['What is <code>add_constant</code>?','It adds a column of 1s so the line can have a starting value (intercept). Forget it and the results are wrong.'],['That huge summary table','Look at three things: R-squared, coef, and P&gt;|t| (below 0.05 = matters).'],['What is <code>agg</code>?','Aggregate: calculate several things at once, here mean and std.']],
+q7:[['"scatter diagram and plot"','Scatter = dots only (<code>plt.scatter</code>). Plot = line (<code>plt.plot</code>). Draw both to be safe.'],['Why <code>plt.show()</code>?','It finishes one graph. Without it the next drawing goes on top.'],['Only 3 variables but "five" asked','Make two more (d, e) yourself and say so.'],['A heatmap of what?','Of the <b>correlation table</b> <code>data.corr()</code>, which is 5×5. Not of the 100 raw numbers.'],['<code>cmap</code>, <code>annot</code>','<code>cmap</code> = colour style. <code>annot=True</code> = write numbers inside the boxes.'],['<code>plt.xticks(range(5), corr.columns)</code>','Puts the names a to e under the five boxes instead of 0 to 4.']],
+q8:[['weights = [4,8]','Chances, in the same order as the list: Male 4, Female 8. So about twice as many Female.'],['k=120','How many picks.'],['count.index and count.values','index = the names (Female, Male). values = how many of each.'],['k=50 or k=120?','The example box says 50, the question says 120. Use 120.']],
+q9:[['Qualitative or quantitative?','Words/categories (Gender) = qualitative → bar. Numbers (Salary) = quantitative → histogram.'],['Which goes on x?','"Between salary and performance": performance across (x), salary up (y).'],['<code>hue</code>','"Colour the dots by this column."'],['regplot or lmplot?','<code>lmplot</code> can take <code>hue</code>, so it draws one line for each gender.'],['<code>for col in qual:</code>','Do the indented lines once for every column name, so you do not copy the code.'],['<code>figsize=(5,3)</code>','Size of the picture: width 5, height 3. Optional.']]
+};
+/* similar practice paper */
+const SIM={
+q1:{text:R`Q1. Given below is a matrix. Compute column wise mean and standard deviation (SD).
+Broadcast through columns using (value – Mean)/SD.
+Compute Transpose of the matrix
+Compute Inverse of the matrix
+
+M = [ 12   9  18  20
+      16  13  18  10
+      10  15   8  12
+      14  16  11   8
+       9  11  13   6 ]`,names:'M, mean, sd, Z, T, inv',
+check:R`need("M","mean","sd","Z","T","inv")
+m=np.array([[12,9,18,20],[16,13,18,10],[10,15,8,12],[14,16,11,8],[9,11,13,6]])
+same("M",M,m); same("mean (use axis=0)",mean,m.mean(0))
+d=1 if np.allclose(sd,m.std(0,ddof=1)) else 0
+same("sd",sd,m.std(0,ddof=d)); same("Z",Z,(m-m.mean(0))/m.std(0,ddof=d)); same("T",T,m.T)
+same("inv (not square: use np.linalg.pinv)",inv,np.linalg.pinv(m))`,
+ans:R`import numpy as np
+M = np.array([[12,9,18,20],[16,13,18,10],[10,15,8,12],[14,16,11,8],[9,11,13,6]])
+mean = M.mean(axis=0)
+sd = M.std(axis=0)
+Z = (M - mean) / sd
+T = M.T
+inv = np.linalg.pinv(M)   # not square, so pseudo-inverse
+print(mean, sd, Z, T, inv, sep="\n")`},
+q2:{text:R`Q2. Create two arrays using np.arange(start, end, step). Each array contains 12 elements. Then add these two arrays into a new one. Finally, print all three arrays.`,names:'a, b, c',
+check:R`need("a","b","c")
+assert len(a)==12 and len(b)==12, "Each array needs 12 elements"
+assert len(set(np.diff(a)))==1 and len(set(np.diff(b)))==1, "Make both with np.arange"
+same("c",c,a+b)
+assert output.count("[")>=3, "Print all three arrays"`,
+ans:R`import numpy as np
+a = np.arange(1, 13, 1)
+b = np.arange(20, 44, 2)
+c = a + b
+print(a)
+print(b)
+print(c)`},
+q3:{text:R`Q3. Using np.random.randint(start, end, size) create two arrays.
+A: an array with size of 20 and start is 5 and end is 50.
+B: an array with size of 20 and start is 30 and end is 80.
+You need to do the following.
+I. Compute mean, sum, min and max for each of the array and print them.
+II. Subtract mean of each array from the array and print them.
+Add both the original arrays.`,names:'A, B, A_sub, B_sub, C',
+check:R`need("A","B","A_sub","B_sub","C")
+assert len(A)==20 and len(B)==20, "Both need size 20"
+assert A.min()>=5 and A.max()<50, "A: start 5, end 50"
+assert B.min()>=30 and B.max()<80, "B: start 30, end 80"
+for v in (A.sum(),B.sum()): assert str(v) in output, "Print mean, sum, min and max of each array"
+same("A_sub",A_sub,A-A.mean()); same("B_sub",B_sub,B-B.mean()); same("C",C,A+B)`,
+ans:R`import numpy as np
+A = np.random.randint(5, 50, 20)
+B = np.random.randint(30, 80, 20)
+for x in (A, B):
+    print(x.mean(), x.sum(), x.min(), x.max())
+A_sub = A - A.mean()
+B_sub = B - B.mean()
+C = A + B
+print(A_sub, B_sub, C, sep="\n")`},
+q4:{text:R`Q4. Create two 3x3 matrices using np.random.randint(2, 15, 9).reshape(3,3).
+Print the following.
+I. Sum of both the matrices.
+II. Difference of both the matrices
+III. Product of both the matrices.
+IV. Compute Transpose for the product.
+V. Compute inverse for the product.`,names:'A, B, S, D, P, PT, PI',
+check:R`need("A","B","S","D","P","PT","PI")
+assert np.shape(A)==(3,3) and np.shape(B)==(3,3), "A and B must be 3x3"
+assert A.min()>=2 and A.max()<15, "Use randint(2, 15, 9)"
+same("S",S,A+B); same("D",D,A-B); same("P (use @)",P,A@B); same("PT",PT,P.T); same("PI",PI,np.linalg.inv(P))`,
+ans:R`import numpy as np
+A = np.random.randint(2, 15, 9).reshape(3,3)
+B = np.random.randint(2, 15, 9).reshape(3,3)
+S = A + B
+D = A - B
+P = A @ B
+PT = P.T
+PI = np.linalg.inv(P)
+print(S, D, P, PT, PI, sep="\n")`},
+q5:{text:R`Q5. Given is the data file named ‘staff’.
+Upload the file in python using pandas
+Show the first 7 rows
+Show the last 12 rows
+Show the detail of all variables in the data
+Check if there is any missing value.
+If there are any missing value remove them.`,names:'first, last, n_missing, and df (the cleaned table). The file is staff.csv',
+check:R`need("df","first","last","n_missing")
+o=pd.read_csv("staff.csv")
+assert first.equals(o.head(7)), "first = the first 7 rows"
+assert last.equals(o.tail(12)), "last = the last 12 rows"
+assert int(n_missing)==int(o.isnull().sum().sum()), "n_missing = df.isnull().sum().sum()"
+assert df.shape==o.dropna().shape, "Remove the missing rows: df = df.dropna()"`,
+ans:R`import pandas as pd
+df = pd.read_csv("staff.csv")
+first = df.head(7)
+last = df.tail(12)
+print(first)
+print(last)
+df.info()
+print(df.describe(include="all"))
+n_missing = df.isnull().sum().sum()
+print(n_missing)
+df = df.dropna()`},
+q6:{text:R`Q6. Using the file ‘staff’:
+Compute mean, standard deviation for Income for male and female.
+Compute frequency and percentage for Gender, City and Job
+Compute correlation for all the quantitative variables.
+Compute Regression taking Income as a dependent variable and rest of the quantitative variables as independent variables.`,names:'g (mean and std by gender), freq and pct (for City), corr, model',
+check:R`need("g","freq","pct","corr","model")
+o=pd.read_csv("staff.csv").dropna(); q=o.select_dtypes("number")
+same("g",g[["mean","std"]],o.groupby("Gender")["Income"].agg(["mean","std"]))
+same("freq (City)",freq.sort_index(),o["City"].value_counts().sort_index())
+same("pct (City)",pct.sort_index(),(o["City"].value_counts(normalize=True)*100).sort_index())
+same("corr",corr,q.corr())
+import statsmodels.api as _s
+same("model",model.params,_s.OLS(q["Income"],_s.add_constant(q.drop(columns="Income"))).fit().params)`,
+ans:R`import pandas as pd
+import statsmodels.api as sm
+df = pd.read_csv("staff.csv").dropna()
+g = df.groupby("Gender")["Income"].agg(["mean", "std"])
+print(g)
+for col in ["Gender", "City", "Job"]:
+    print(df[col].value_counts())
+    print(df[col].value_counts(normalize=True) * 100)
+freq = df["City"].value_counts()
+pct = df["City"].value_counts(normalize=True) * 100
+quant_df = df.select_dtypes(include="number")
+corr = quant_df.corr()
+print(corr)
+X = sm.add_constant(quant_df.drop(columns=["Income"]))
+model = sm.OLS(quant_df["Income"], X).fit()
+print(model.summary())`},
+q7:{text:R`Q7a. Create an array using np.arange(1,13) and np.arange(20,32) and then develop scatter diagram and plot for them.
+Provide xlable x
+Provide ylabel y
+
+Q7b. Using the same data, draw a line.
+
+Q7c. Produce a heatmap for the following five variables
+p = np.random.randint(10,30,80)
+q = np.random.randint(1,15,80)
+r = np.random.randint(40,95,80)
+Create a heatmap using matplotlib
+Create a heatmap using seaborn`,names:'x, y, data (a table of five variables). Use plt.show() after each graph',
+check:R`need("x","y","data")
+same("x",x,np.arange(1,13)); same("y",y,np.arange(20,32))
+assert data.shape[1]==5, "data needs five columns (make two more yourself)"
+A=axes_all()
+dots=[a for a in A if any(type(c).__name__=="PathCollection" for c in a.collections)]
+assert dots, "Q7a: draw plt.scatter(x, y)"
+assert any(a.get_xlabel()=="x" and a.get_ylabel()=="y" for a in dots), "Q7a: add plt.xlabel('x') and plt.ylabel('y')"
+assert any(a.lines for a in A), "Q7b: draw plt.plot(x, y)"
+assert any(a.images and np.shape(a.images[0].get_array())==(5,5) for a in A), "Q7c: matplotlib heatmap plt.imshow(data.corr())"
+assert any(type(c).__name__=="QuadMesh" and np.size(c.get_array())==25 for a in A for c in a.collections), "Q7c: seaborn heatmap sns.heatmap(data.corr())"`,
+ans:R`import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+x = np.arange(1, 13)
+y = np.arange(20, 32)
+plt.scatter(x, y); plt.xlabel("x"); plt.ylabel("y"); plt.show()
+plt.plot(x, y); plt.xlabel("x"); plt.ylabel("y"); plt.show()
+data = pd.DataFrame({
+    "p": np.random.randint(10,30,80), "q": np.random.randint(1,15,80),
+    "r": np.random.randint(40,95,80), "s": np.random.randint(1,50,80),
+    "t": np.random.randint(5,60,80)})
+corr = data.corr()
+plt.imshow(corr); plt.colorbar()
+plt.xticks(range(5), corr.columns); plt.yticks(range(5), corr.columns); plt.show()
+sns.heatmap(corr, annot=True); plt.show()`},
+q8:{text:R`Q8. Using the following code produce the data and then construct bar diagram using matplotlib.
+import random
+results = random.choices(["Pass", "Fail"],weights = [7,3], k=150)`,names:'results, count',
+check:R`need("results","count")
+assert len(results)==150, "k should be 150"
+same("count",count.sort_index(),pd.Series(list(results)).value_counts().sort_index())
+ax=need_fig().axes[0]
+same("bar heights",sorted(p.get_height() for p in ax.patches),sorted(count.values))`,
+ans:R`import random
+import pandas as pd
+import matplotlib.pyplot as plt
+results = random.choices(["Pass", "Fail"], weights=[7,3], k=150)
+count = pd.Series(results).value_counts()
+plt.bar(count.index, count.values)
+plt.show()`},
+q9:{text:R`Q9. Using the file ‘staff’ and any of the libraries (matplotlib, seaborn) do the following.
+I. Develop bar diagram for all qualitative variables.
+II. Construct histogram for all quantitative variables.
+III. Using pairplot, develop a graph among all quantitative features.
+IV. Develop a scatter diagram between Income and Rating.
+V. Develop a scatter diagram between Income and Rating for both the gender on one graph.
+VI. For V, add regression line to the graph.
+VII. Produce a heatmap among all quantitative variables.`,names:'no names needed. Put Rating on x and Income on y, and use plt.show() after each graph',
+check:R`figs=[plt.figure(i) for i in plt.get_fignums()]
+one=[a for f in figs if len(f.axes)<=2 for a in f.axes]
+assert sum(1 for a in one if a.patches)>=7, "I and II: you need 3 bar diagrams and 4 histograms, each on its own graph"
+assert any(len(f.axes)>=16 for f in figs), "III: use sns.pairplot on the number columns"
+sc=[a for a in one if a.get_xlabel()=="Rating" and a.get_ylabel()=="Income"]
+assert len(sc)>=3, "IV, V, VI: three scatter graphs with x = Rating and y = Income"
+assert any(a.get_legend() for a in sc) or any(f.legends for f in figs), "V: add hue='Gender'"
+assert any(len(a.lines)>=2 for a in sc), "VI: add regression lines with sns.lmplot(..., hue='Gender')"
+assert any(type(c).__name__=="QuadMesh" and np.size(c.get_array())==16 for a in axes_all() for c in a.collections), "VII: heatmap of the 4 number columns"`,
+ans:R`import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+df = pd.read_csv("staff.csv").dropna()
+qual = df.select_dtypes(exclude="number").columns
+quant = df.select_dtypes(include="number").columns
+for col in qual:
+    count = df[col].value_counts()
+    plt.bar(count.index, count.values); plt.title(col); plt.show()
+for col in quant:
+    plt.hist(df[col]); plt.title(col); plt.show()
+sns.pairplot(df[quant]); plt.show()
+plt.scatter(df["Rating"], df["Income"]); plt.xlabel("Rating"); plt.ylabel("Income"); plt.show()
+sns.scatterplot(data=df, x="Rating", y="Income", hue="Gender"); plt.show()
+sns.lmplot(data=df, x="Rating", y="Income", hue="Gender"); plt.show()
+sns.heatmap(df[quant].corr(), annot=True); plt.show()`}
+};
+
 const QUIZ={
 q1:[['axis=0 gives the mean of each…',['row','column','whole matrix'],1],['np.linalg.inv() works only on…',['square matrices','any matrix','1-D arrays'],0],['(value − mean) / SD is called…',['correlation','standardising (z-score)','transpose'],1],['The transpose of a 5×4 matrix has shape…',['5×4','4×5','4×4'],1]],
 q2:[['np.arange(2, 12, 2) gives…',['2 4 6 8 10','2 4 6 8 10 12','2 3 4 … 11'],0],['How many elements are in np.arange(1, 10)?',['10','9','11'],1],['Adding two arrays adds…',['position by position','joins them end to end','only the first values'],0]],
@@ -754,6 +1086,20 @@ def _sample():
         d.loc[rows, col] = np.nan
     d.to_csv("kk.csv", index=False)
 _sample()
+def _staff():
+    r = np.random.default_rng(11); n = 100
+    age = r.integers(21, 55, n)
+    years = np.clip(age - 21 - r.integers(0, 5, n), 0, None)
+    rating = r.integers(30, 100, n)
+    d = pd.DataFrame({"Gender":r.choice(["Male","Female"], n),"City":r.choice(["Karachi","Lahore","Islamabad"], n),
+        "Job":r.choice(["Clerk","Officer","Manager"], n),"Age":age.astype(float),"Years":years,"Rating":rating,
+        "Income":(25000 + 1500*years + 350*rating + r.normal(0, 5000, n)).round(-2)})
+    for col, rows in [("Age",[5]),("Income",[14,60]),("City",[33])]:
+        d.loc[rows, col] = np.nan
+    d.to_csv("staff.csv", index=False)
+_staff()
+def axes_all():
+    return [a for i in plt.get_fignums() for a in plt.figure(i).axes]
 def _need(ns):
     def need(*names):
         for n in names:
@@ -777,7 +1123,7 @@ def _run(code, check=""):
         ok = False; msg = traceback.format_exc(limit=-1)
     sys.stdout = old
     if ok and check:
-        ns.update(need=_need(ns), same=same, need_fig=need_fig, np=np, pd=pd)
+        ns.update(need=_need(ns), same=same, need_fig=need_fig, axes_all=axes_all, plt=plt, output=buf.getvalue(), np=np, pd=pd)
         try:
             exec(check, ns)
         except AssertionError as e:
@@ -887,23 +1233,32 @@ function lessons(id){
 function basicsView(){
   return [el('h2',{},'Basics: start here if Python is new'),el('p',{},'Do these five in order. In each one, run the example, then type your own code in the empty box.'),...lessons('basics')];
 }
+function simCard(q){
+  const m=SIM[q.id];
+  const sol=el('pre',{},m.ans);sol.hidden=true;
+  const q_=card(el('div',{},m.text));q_.classList.add('q');
+  return el('div',{},q_,card(el('p',{},'Write your answer below. So it can be checked, use these names: '+m.names+'.'),
+    editor('# write your answer here\n','✓ Check my code',m.check,ok=>{if(ok){store.set('sim_'+q.id,'1');tabs()}},q.id+'_sim'),
+    el('div',{class:'row'},el('button',{onclick:()=>sol.hidden=!sol.hidden},'Stuck? Show / hide solution')),sol));
+}
 function qView(q){
-  const question=card(h('Question'),el('div',{},q.text));question.classList.add('q');
-  const v=[el('h2',{},q.title),question,card(h('Meaning'),el('p',{html:q.mean}),h('Where to use it'),el('p',{html:q.use}))];
-  if(q.data)v.push(uploadCard());
-  const steps=card(h('Step by step'));
-  q.steps.forEach(([ex,code],i)=>steps.append(el('div',{class:'step'},el('p',{html:'<b>Step '+(i+1)+'.</b> '+ex}),el('pre',{},code))));
+  const question=card(el('div',{},PAPER[q.id]));question.classList.add('q');
+  const v=[el('h2',{},q.title+(STAR.includes(q.id)?' * (most important)':'')),card(h('Meaning'),el('p',{html:q.mean}),h('Where to use it'),el('p',{html:q.use}))];
   v.push(el('h2',{},'Part A: learn the concepts'),...lessons(q.id));
-  v.push(el('h2',{},'Part B: solve the question yourself'),card(h('Write your own answer'),el('p',{},'Read the question again, then write the whole answer in the empty box. Run it, read the output or error, fix and run again. Your code is saved on this device.'),el('div',{class:'row'},el('button',{onclick:e=>{const t=e.target.closest('.card').querySelector('.hint');t.hidden=!t.hidden}},'Show / hide hints')),el('ul',{class:'hint',hidden:'',html:q.steps.map(s=>'<li>'+s[0]+'</li>').join('')}),editor('# write your answer here\n','▶ Run my code','',null,q.id+'_own')));
-  const full=el('details',{},el('summary',{},'Open the step by step solution (try Part B first)'));
-  full.append(steps,card(h('Exam traps'),el('ul',{html:q.traps.map(t=>'<li>'+t+'</li>').join('')})),card(h('Full answer: run it and change it'),editor(q.steps.map(s=>s[1]).join('\n\n'),'▶ Run')));
-  v.push(el('h2',{},'Part C: check with the solution'),full,el('h2',{},'Part D: test yourself'));
-  const test=editor(q.start,'✓ Check my code',q.check,ok=>{if(ok){store.set('done_'+q.id,'1');tabs()}});
-  const sol=el('pre',{},q.ans);sol.hidden=true;
-  const show=el('button',{onclick:()=>sol.hidden=!sol.hidden},'Show / hide one answer');
-  v.push(card(h('Live test: your turn'),el('p',{html:q.task}),test,el('div',{class:'row'},show),sol));
-  v.push(quiz(q.id));
+  v.push(card(h('Things that can confuse you'),el('ul',{html:CONFUSE[q.id].map(c=>'<li><b>'+c[0]+'</b> '+c[1]+'</li>').join('')})));
+  v.push(el('h2',{},'Part B: the exact question from your paper'),question);
+  (GIVEN[q.id]||[]).forEach(([t,c])=>v.push(card(h(t),el('pre',{},c))));
+  if(q.data)v.push(uploadCard());
+  v.push(card(h('Try it yourself first (optional)'),editor('# write your answer here\n','▶ Run my code','',null,q.id+'_own')));
+  const steps=card(h('How it is solved, part by part'));
+  q.steps.forEach(([ex,code],i)=>steps.append(el('div',{class:'step'},el('h3',{},PARTS[q.id][i]),el('p',{html:ex}),el('pre',{},code))));
+  v.push(el('h2',{},'Part C: the solution'),steps,card(h('Exam traps'),el('ul',{html:q.traps.map(t=>'<li>'+t+'</li>').join('')})),card(h('Full answer: run it and change it'),editor(q.steps.map(s=>s[1]).join('\n\n'),'▶ Run')));
+  v.push(el('h2',{},'Part D: similar question for practice'),simCard(q),quiz(q.id));
   return v;
+}
+function mockView(){
+  return [el('h2',{},'Practice test (same style as your paper)'),el('p',{},'Do it without looking at the other tabs. Each question has its own check.'),
+    ...Q.flatMap(q=>[el('h2',{},q.id.toUpperCase()+(STAR.includes(q.id)?' *':'')),simCard(q)])];
 }
 function quiz(id){
   const qs=QUIZ[id],c=card(h('Quick MCQs (Multiple Choice Questions)'));
@@ -923,7 +1278,7 @@ function quiz(id){
 }
 function startView(){
   return [el('h2',{},'How to use this'),
-    card(el('ol',{html:'<li>New to Python? Do the <b>0. Basics</b> tab first.</li><li>Open a question tab (Q1 to Q9). <b>Part A</b>: learn each concept and type your own code.</li><li><b>Part B</b>: write the whole answer yourself. <b>Part C</b>: compare with the step by step solution.</li><li><b>Part D</b>: do the live test. A ✓ appears on the tab when your code is correct.</li><li>Finish the quick MCQs, then revise the <b>Cheat sheet</b>.</li>'})),
+    card(el('ol',{html:'<li>Tabs with <b>*</b> (Q1, Q7, Q9) are the most important. Do all their parts.</li><li>New to Python? Do the <b>0. Basics</b> tab first.</li><li>In each question: <b>Part A</b> concepts, <b>Part B</b> the exact question, <b>Part C</b> how it is solved, <b>Part D</b> a similar question. A ✓ appears on the tab when your Part D code is correct.</li><li>At the end, do the <b>Practice test</b> tab in one go.</li>'})),
     card(h('Which tool for which question?'),el('div',{class:'scroll',html:'<table><tr><th>If the question says…</th><th>Use</th></tr><tr><td>matrix, transpose, inverse, arange, randint</td><td>NumPy</td></tr><tr><td>upload file, head, tail, missing, frequency</td><td>pandas</td></tr><tr><td>scatter, line, bar, histogram</td><td>matplotlib</td></tr><tr><td>pairplot, heatmap, hue, regression line</td><td>seaborn</td></tr><tr><td>regression summary</td><td>statsmodels</td></tr></table>'}))];
 }
 function cheatView(){
@@ -933,10 +1288,11 @@ function cheatView(){
 function playView(){
   return [el('h2',{},'Free playground'),uploadCard(),card(h('Write any Python'),editor('import pandas as pd\ndf = pd.read_csv("kk.csv")\nprint(df.columns.tolist())\nprint(df.head())','▶ Run'))];
 }
-const PAGES=[{id:'start',tab:'Start',make:startView},{id:'basics',tab:'0. Basics',make:basicsView},...Q.map(q=>({id:q.id,tab:q.tab,make:()=>qView(q)})),{id:'cheat',tab:'Cheat sheet',make:cheatView},{id:'play',tab:'Playground',make:playView}];
+const STAR=['q1','q7','q9'];
+const PAGES=[{id:'start',tab:'Start',make:startView},{id:'basics',tab:'0. Basics',make:basicsView},...Q.map(q=>({id:q.id,tab:q.tab+(STAR.includes(q.id)?' *':''),make:()=>qView(q)})),{id:'mock',tab:'Practice test',make:mockView},{id:'cheat',tab:'Cheat sheet',make:cheatView},{id:'play',tab:'Playground',make:playView}];
 const made={};let cur='start';
 function tabs(){
-  document.getElementById('tabs').replaceChildren(...PAGES.map(p=>el('button',{class:p.id===cur?'on':'',onclick:()=>go(p.id)},p.tab+(store.get('done_'+p.id)?' ✓':''))));
+  document.getElementById('tabs').replaceChildren(...PAGES.map(p=>el('button',{class:p.id===cur?'on':'',onclick:()=>go(p.id)},p.tab+(store.get('sim_'+p.id)?' ✓':''))));
 }
 function go(id){
   if(!PAGES.some(p=>p.id===id))id='start';
