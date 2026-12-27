@@ -31,6 +31,7 @@ pre.no{color:#ff8a80;font-weight:400}
 table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 .scroll{overflow-x:auto}
 label.opt{display:block;padding:4px 0;cursor:pointer}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
 #status{color:var(--mut);font-size:.9rem;margin:4px 0 8px}
 </style>
 </head>
@@ -442,6 +443,276 @@ plt.hist(df["Age"], bins=8)
 plt.show()`}
 ];
 
+/* lessons: [title, plain explanation, example code, your task, one answer, check] */
+const LESSONS={
+basics:[
+['Python, print and variables','Python reads your code <b>one line at a time, top to bottom</b>. A <b>variable</b> is a named box: <code>age = 20</code> means "put 20 in the box called age". The <code>=</code> sign means <b>store</b>, not "equals". <code>print( )</code> shows something on the screen. Text goes inside quotes, numbers do not. A line starting with <code>#</code> is a comment: Python ignores it.',R`age = 20            # a number
+name = "Ali"        # text needs quotes
+print(name)
+print(age + 5)`,'Make a variable <code>price</code> with 250 and a variable <code>qty</code> with 4. Store price times qty in <code>bill</code> (times is <code>*</code>) and print it.',R`price = 250
+qty = 4
+bill = price * qty
+print(bill)`,R`need("price","qty","bill")
+same("price",price,250); same("qty",qty,4); same("bill",bill,1000)`],
+['Lists, positions and len','A <b>list</b> holds many values inside <b>square brackets</b>. Positions start at <b>0</b>, not 1. <code>marks[0]</code> is the first item. <code>len( )</code> tells how many items there are.',R`marks = [70, 85, 90]
+print(marks[0])     # first
+print(marks[2])     # third
+print(len(marks))`,'Make a list <code>nums</code> with 5, 10, 15, 20. Store its second item in <code>second</code> and its length in <code>n</code>.',R`nums = [5, 10, 15, 20]
+second = nums[1]
+n = len(nums)`,R`need("nums","second","n")
+same("nums",nums,[5,10,15,20]); same("second",second,10); same("n",n,4)`],
+['import, the dot, and brackets','Python does not know maths tables or graphs until you <b>import</b> a library (a ready-made toolbox). <code>import numpy as np</code> means "bring NumPy and call it np". The <b>dot</b> means "take a tool from the box": <code>np.sqrt(9)</code>. <b>Round brackets ( )</b> run a tool. <b>Square brackets [ ]</b> make a list or pick an item.',R`import numpy as np
+print(np.sqrt(9))
+print(np.max([3, 8, 2]))`,'Import NumPy as <code>np</code>. Use <code>np.sum</code> on the list [2, 4, 6] and store the answer in <code>total</code>.',R`import numpy as np
+total = np.sum([2, 4, 6])`,R`need("np","total")
+same("total",total,12)`],
+['for loop and indentation','A <b>for loop</b> repeats lines for every item. The line ends with a <b>colon :</b> and the repeated lines are <b>pushed right by 4 spaces</b> (indentation). Press the Tab key to do it.',R`for x in [1, 2, 3]:
+    print(x * 10)
+print("done")       # not pushed right, so it runs once`,'Start with <code>total = 0</code>. Loop over [4, 5, 6] and add each number to <code>total</code>.',R`total = 0
+for x in [4, 5, 6]:
+    total = total + x
+print(total)`,R`need("total")
+same("total",total,15)`],
+['Reading an error','An error is not a disaster. Read the <b>last line</b>: it says what is wrong. <code>NameError</code> = you used a name you never made (or spelled it wrong). <code>SyntaxError</code> = a bracket, quote or colon is missing. <code>IndentationError</code> = spaces at the start of a line are wrong.',R`score = 50
+print(Score)        # run me: capital S is a different name`,'This is broken: <code>city = "Karachi</code> and <code>print(city</code>. Type both lines correctly.',R`city = "Karachi"
+print(city)`,R`need("city")
+assert city=="Karachi", "city should be Karachi"`]],
+q1:[
+['List vs NumPy array','A normal list cannot do maths on every item at once. A <b>NumPy array</b> can. <code>np.array([...])</code> turns a list into an array.',R`import numpy as np
+x = np.array([1, 2, 3])
+print(x * 10)       # every value times 10`,'Make an array <code>a</code> from [5, 6, 7] and store <code>a + 1</code> in <code>b</code>.',R`import numpy as np
+a = np.array([5, 6, 7])
+b = a + 1`,R`need("a","b")
+same("a",a,[5,6,7]); same("b",b,[6,7,8])`],
+['Matrix, rows, columns, shape','A <b>matrix</b> is a list of rows: one outer [ ] and one inner [ ] for each row. <code>.shape</code> gives (rows, columns).',R`import numpy as np
+M = np.array([[1, 2, 3],
+              [4, 5, 6]])
+print(M.shape)      # (2, 3)`,'Make matrix <code>M</code> with rows [1,2], [3,4], [5,6]. Store its shape in <code>s</code>.',R`import numpy as np
+M = np.array([[1,2],[3,4],[5,6]])
+s = M.shape`,R`need("M","s")
+same("M",M,[[1,2],[3,4],[5,6]]); same("s",s,(3,2))`],
+['axis=0: one answer per column','<code>axis=0</code> works <b>down</b> the rows, giving one answer for each column. <code>axis=1</code> works across, giving one for each row.',R`import numpy as np
+M = np.array([[1, 10],
+              [3, 30]])
+print(M.mean(axis=0))   # columns: 2 and 20
+print(M.mean(axis=1))   # rows: 5.5 and 16.5`,'For <code>M = np.array([[2,4],[4,8]])</code>, store column means in <code>col</code> and row means in <code>row</code>.',R`import numpy as np
+M = np.array([[2,4],[4,8]])
+col = M.mean(axis=0)
+row = M.mean(axis=1)`,R`need("col","row")
+same("col",col,[3,6]); same("row",row,[3,6])`],
+['SD and standardising','<b>SD (Standard Deviation)</b> tells how spread out values are. Standardise = take away the mean, then divide by SD. Result 0 means "exactly average", +1 means "one SD above average".',R`import numpy as np
+x = np.array([10, 20, 30])
+z = (x - x.mean()) / x.std()
+print(z.round(2))`,'For <code>x = np.array([2, 4, 6, 8])</code>, store the standardised values in <code>z</code>.',R`import numpy as np
+x = np.array([2, 4, 6, 8])
+z = (x - x.mean()) / x.std()`,R`need("z")
+x=np.array([2,4,6,8]); d=1 if np.allclose(np.std(z,ddof=1),1) else 0
+same("z",z,(x-x.mean())/x.std(ddof=d))`],
+['Transpose and inverse','<b>Transpose</b> <code>.T</code> turns rows into columns. <b>Inverse</b> <code>np.linalg.inv</code> exists only for a square matrix (same number of rows and columns).',R`import numpy as np
+M = np.array([[2, 0],
+              [0, 4]])
+print(M.T)
+print(np.linalg.inv(M))`,'For <code>M = np.array([[1,2],[3,4]])</code>, store the transpose in <code>T</code> and the inverse in <code>inv</code>.',R`import numpy as np
+M = np.array([[1,2],[3,4]])
+T = M.T
+inv = np.linalg.inv(M)`,R`need("T","inv")
+M=np.array([[1,2],[3,4]]); same("T",T,M.T); same("inv",inv,np.linalg.inv(M))`]],
+q2:[
+['np.arange: a counting machine','<code>np.arange(start, end, step)</code>: begin at start, keep adding step, stop <b>before</b> end. So the end number never appears.',R`import numpy as np
+print(np.arange(0, 10, 2))    # 0 2 4 6 8`,'Make <code>odd</code> = 1, 3, 5, 7, 9 using np.arange.',R`import numpy as np
+odd = np.arange(1, 10, 2)`,R`need("odd")
+same("odd",odd,[1,3,5,7,9])`],
+['Adding two arrays','Arrays of the <b>same length</b> add pair by pair.',R`import numpy as np
+a = np.array([1, 2])
+b = np.array([10, 20])
+print(a + b)        # 11 22`,'Make <code>a</code> = 0 to 4 and <code>b</code> = 10 to 14 with arange. Store their sum in <code>c</code>.',R`import numpy as np
+a = np.arange(0, 5)
+b = np.arange(10, 15)
+c = a + b`,R`need("a","b","c")
+same("a",a,[0,1,2,3,4]); same("b",b,[10,11,12,13,14]); same("c",c,[10,12,14,16,18])`]],
+q3:[
+['Random whole numbers','<code>np.random.randint(start, end, size)</code>: <b>size</b> numbers, from start up to end − 1.',R`import numpy as np
+r = np.random.randint(1, 7, 5)    # five dice throws
+print(r)`,'Make <code>r</code> with 8 random numbers from 100 to 199.',R`import numpy as np
+r = np.random.randint(100, 200, 8)`,R`need("r")
+assert len(r)==8, "r needs 8 numbers"
+assert min(r)>=100 and max(r)<200, "Use start 100 and end 200"`],
+['sum, min, max, mean','Put a dot after the array and ask: total, smallest, largest, average. Keep the round brackets.',R`import numpy as np
+x = np.array([4, 9, 2])
+print(x.sum(), x.min(), x.max(), x.mean())`,'For <code>x = np.array([12, 7, 20])</code> store <code>total</code>, <code>low</code>, <code>high</code>.',R`import numpy as np
+x = np.array([12, 7, 20])
+total = x.sum()
+low = x.min()
+high = x.max()`,R`need("total","low","high")
+same("total",total,39); same("low",low,7); same("high",high,20)`],
+['Broadcasting: one number, whole array','When you subtract one number from an array, NumPy subtracts it from <b>every</b> value.',R`import numpy as np
+x = np.array([10, 20, 30])
+print(x - x.mean())    # -10 0 10`,'For <code>x = np.array([5, 7, 9])</code> store x minus its mean in <code>d</code>.',R`import numpy as np
+x = np.array([5, 7, 9])
+d = x - x.mean()`,R`need("d")
+same("d",d,[-2,0,2])`]],
+q4:[
+['reshape: line into table','<code>.reshape(3,3)</code> cuts 9 numbers into 3 rows of 3. Rows × columns must equal how many numbers you have.',R`import numpy as np
+M = np.arange(1, 10).reshape(3, 3)
+print(M)`,'Make <code>M</code> from np.arange(1, 7) as 2 rows and 3 columns.',R`import numpy as np
+M = np.arange(1, 7).reshape(2, 3)`,R`need("M")
+same("M",M,[[1,2,3],[4,5,6]])`],
+['* and @ are different','<code>A * B</code> multiplies the numbers in the same position. <code>A @ B</code> is the matrix product: row of A times column of B, then added.',R`import numpy as np
+A = np.array([[1, 2], [3, 4]])
+B = np.array([[5, 6], [7, 8]])
+print(A * B)    # 5 12 / 21 32
+print(A @ B)    # 19 22 / 43 50   (1*5 + 2*7 = 19)`,'For <code>A = np.array([[2,0],[1,3]])</code> and <code>B = np.array([[1,4],[2,5]])</code>, store the matrix product in <code>P</code>.',R`import numpy as np
+A = np.array([[2,0],[1,3]])
+B = np.array([[1,4],[2,5]])
+P = A @ B`,R`need("P")
+same("P",P,[[2,8],[7,19]])`],
+['Determinant and inverse','The <b>determinant</b> is one number made from a square matrix. If it is 0 the matrix has no inverse. A matrix times its inverse gives 1s on the diagonal and 0s elsewhere.',R`import numpy as np
+A = np.array([[2, 1], [1, 1]])
+print(np.linalg.det(A))
+print(A @ np.linalg.inv(A))`,'For <code>A = np.array([[4,2],[2,3]])</code> store the determinant in <code>d</code> and the inverse in <code>Ai</code>.',R`import numpy as np
+A = np.array([[4,2],[2,3]])
+d = np.linalg.det(A)
+Ai = np.linalg.inv(A)`,R`need("d","Ai")
+same("d",d,8); same("Ai",Ai,np.linalg.inv(np.array([[4,2],[2,3]])))`]],
+q5:[
+['What is a DataFrame?','A <b>DataFrame</b> is a table: rows are people or records, columns are facts about them. <b>pandas</b> reads a file into a DataFrame, usually called <code>df</code>.',R`import pandas as pd
+df = pd.read_csv("kk.csv")
+print(df.shape)       # (rows, columns)
+print(df.columns)`,'Read <code>kk.csv</code> into <code>df</code> and store the number of rows in <code>rows</code> (hint: <code>len(df)</code>).',R`import pandas as pd
+df = pd.read_csv("kk.csv")
+rows = len(df)`,R`need("df","rows")
+same("rows",rows,len(pd.read_csv("kk.csv")))`],
+['Peeking: head and tail','<code>df.head()</code> shows the first 5 rows, <code>df.tail()</code> the last 5. Put a number inside to get that many.',R`import pandas as pd
+df = pd.read_csv("kk.csv")
+print(df.head(3))
+print(df.tail(2))`,'Store the first 8 rows in <code>a</code> and the last 3 rows in <code>b</code>.',R`import pandas as pd
+df = pd.read_csv("kk.csv")
+a = df.head(8)
+b = df.tail(3)`,R`need("a","b")
+o=pd.read_csv("kk.csv")
+assert a.equals(o.head(8)), "a should be head(8)"
+assert b.equals(o.tail(3)), "b should be tail(3)"`],
+['Missing values','An empty cell shows as <code>NaN</code>. <code>isnull()</code> marks empty cells, <code>.sum()</code> counts them, <code>dropna()</code> removes rows that have one. Save the result, or nothing changes.',R`import pandas as pd
+df = pd.read_csv("kk.csv")
+print(df.isnull().sum())
+clean = df.dropna()
+print(len(df), "->", len(clean))`,'Store the count of missing values per column in <code>miss</code> and the cleaned table in <code>clean</code>.',R`import pandas as pd
+df = pd.read_csv("kk.csv")
+miss = df.isnull().sum()
+clean = df.dropna()`,R`need("miss","clean")
+o=pd.read_csv("kk.csv")
+same("miss",miss,o.isnull().sum()); assert clean.shape==o.dropna().shape, "clean = df.dropna()"`]],
+q6:[
+['Picking one column','Use the column name in quotes inside square brackets: <code>df["Salary"]</code>. Then ask for mean, std and so on.',R`import pandas as pd
+df = pd.read_csv("kk.csv").dropna()
+print(df["Salary"].mean())
+print(df["Age"].max())`,'Store the mean Age in <code>m</code> and the SD of Salary in <code>s</code>.',R`import pandas as pd
+df = pd.read_csv("kk.csv").dropna()
+m = df["Age"].mean()
+s = df["Salary"].std()`,R`need("m","s")
+o=pd.read_csv("kk.csv").dropna()
+same("m",m,o["Age"].mean()); same("s",s,o["Salary"].std())`],
+['groupby: split, then calculate','<code>df.groupby("Gender")</code> makes one pile per gender. Then pick the column and the calculation.',R`import pandas as pd
+df = pd.read_csv("kk.csv").dropna()
+print(df.groupby("Gender")["Age"].mean())`,'Store the mean Salary for each Department in <code>g</code>.',R`import pandas as pd
+df = pd.read_csv("kk.csv").dropna()
+g = df.groupby("Department")["Salary"].mean()`,R`need("g")
+same("g",g.sort_index(),pd.read_csv("kk.csv").dropna().groupby("Department")["Salary"].mean())`],
+['Frequency and percentage','<code>value_counts()</code> counts each category. With <code>normalize=True</code> you get shares, so multiply by 100.',R`import pandas as pd
+df = pd.read_csv("kk.csv").dropna()
+print(df["Gender"].value_counts())
+print(df["Gender"].value_counts(normalize=True) * 100)`,'Store Education counts in <code>f</code> and Education percentages in <code>p</code>.',R`import pandas as pd
+df = pd.read_csv("kk.csv").dropna()
+f = df["Education"].value_counts()
+p = df["Education"].value_counts(normalize=True) * 100`,R`need("f","p")
+o=pd.read_csv("kk.csv").dropna()["Education"]
+same("f",f.sort_index(),o.value_counts().sort_index()); same("p",p.sort_index(),(o.value_counts(normalize=True)*100).sort_index())`],
+['Correlation','One number from −1 to +1. Close to +1: both rise together (experience and salary). Close to 0: no straight-line link.',R`import pandas as pd
+df = pd.read_csv("kk.csv").dropna()
+print(df["Experience"].corr(df["Salary"]))`,'Store the correlation between Performance and Salary in <code>r</code>.',R`import pandas as pd
+df = pd.read_csv("kk.csv").dropna()
+r = df["Performance"].corr(df["Salary"])`,R`need("r")
+o=pd.read_csv("kk.csv").dropna()
+same("r",r,o["Performance"].corr(o["Salary"]))`],
+['Regression with one input first','Regression draws the best line: <b>Salary = start value + slope × Experience</b>. The start value is the <b>const</b>, the slope is the <b>coef</b>. The question only adds more inputs to X.',R`import pandas as pd
+import statsmodels.api as sm
+df = pd.read_csv("kk.csv").dropna()
+X = sm.add_constant(df[["Experience"]])
+y = df["Salary"]
+model = sm.OLS(y, X).fit()
+print(model.params)`,'Fit Salary using <code>Performance</code> only and store the fitted model in <code>model</code>.',R`import pandas as pd
+import statsmodels.api as sm
+df = pd.read_csv("kk.csv").dropna()
+X = sm.add_constant(df[["Performance"]])
+model = sm.OLS(df["Salary"], X).fit()`,R`need("model")
+import statsmodels.api as _s
+o=pd.read_csv("kk.csv").dropna()
+same("model",model.params,_s.OLS(o["Salary"],_s.add_constant(o[["Performance"]])).fit().params)`]],
+q7:[
+['Your first graph','Four lines make a graph: draw, name the x-axis, name the y-axis, show. <code>plt</code> is the drawing tool.',R`import matplotlib.pyplot as plt
+plt.scatter([1, 2, 3], [4, 9, 5])
+plt.xlabel("x")
+plt.ylabel("y")
+plt.show()`,'Draw a <b>line</b> through x = [1,2,3] and y = [2,4,6] with <code>plt.plot</code>. Give it the title "My line".',R`import matplotlib.pyplot as plt
+plt.plot([1,2,3], [2,4,6])
+plt.title("My line")
+plt.show()`,R`ax=need_fig().axes[0]
+assert len(ax.lines)>0, "Use plt.plot"
+same("y values",ax.lines[0].get_ydata(),[2,4,6])
+assert ax.get_title()=="My line", 'Add plt.title("My line")'`],
+['What a heatmap shows','First make a table of correlations with <code>.corr()</code>. A heatmap just colours that table. The diagonal is always 1, because a variable matches itself perfectly.',R`import pandas as pd
+import seaborn as sns
+data = pd.DataFrame({"a": [1,2,3,4], "b": [2,4,6,8], "c": [9,7,4,1]})
+print(data.corr().round(2))
+sns.heatmap(data.corr(), annot=True)`,'Make a DataFrame <code>data</code> with columns p = [1,2,3] and q = [3,2,1], then draw its correlation heatmap with seaborn.',R`import pandas as pd
+import seaborn as sns
+data = pd.DataFrame({"p": [1,2,3], "q": [3,2,1]})
+sns.heatmap(data.corr(), annot=True)`,R`need("data")
+same("data",data[["p","q"]],[[1,3],[2,2],[3,1]])
+ax=need_fig().axes[0]
+assert len(ax.collections)>0, "Draw it with sns.heatmap(data.corr())"`]],
+q8:[
+['Random picking with weights','<code>random.choices(list, weights, k)</code> picks k times. Bigger weight means picked more often.',R`import random
+x = random.choices(["Yes", "No"], weights=[9, 1], k=10)
+print(x)`,'Pick 30 times from ["A","B"] and store the result in <code>x</code>.',R`import random
+x = random.choices(["A","B"], k=30)`,R`need("x")
+assert len(x)==30 and set(x)<={"A","B"}, "x needs 30 picks of A or B"`],
+['Count, then draw bars','A bar diagram needs two things: the <b>names</b> and their <b>counts</b>. <code>value_counts()</code> gives both.',R`import pandas as pd
+import matplotlib.pyplot as plt
+s = pd.Series(["tea", "coffee", "tea", "tea"])
+count = s.value_counts()
+print(count.index)     # names
+print(count.values)    # counts
+plt.bar(count.index, count.values)`,'For <code>s = pd.Series(["x","y","y"])</code>, store counts in <code>count</code> and draw the bar diagram.',R`import pandas as pd
+import matplotlib.pyplot as plt
+s = pd.Series(["x","y","y"])
+count = s.value_counts()
+plt.bar(count.index, count.values)`,R`need("count")
+same("count",count.sort_index(),[1,2])
+ax=need_fig().axes[0]
+same("bars",sorted(p.get_height() for p in ax.patches),[1,2])`]],
+q9:[
+['Which graph for which data?','Categories (Gender) → <b>bar</b>. One number (Age) → <b>histogram</b>. Two numbers (Performance, Salary) → <b>scatter</b>. Many numbers → <b>pairplot</b> or <b>heatmap</b>.',R`import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv("kk.csv").dropna()
+plt.hist(df["Salary"], bins=5, edgecolor="black")
+plt.title("Salary")`,'Draw a histogram of <code>Experience</code> with 6 bins.',R`import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv("kk.csv").dropna()
+plt.hist(df["Experience"], bins=6)`,R`ax=need_fig().axes[0]
+assert len(ax.patches)==6, "Use bins=6"
+same("histogram",[p.get_height() for p in ax.patches],np.histogram(pd.read_csv("kk.csv").dropna()["Experience"],bins=6)[0])`],
+['hue: colour by group','In seaborn, say which table (<code>data=</code>), which column goes across (<code>x=</code>), which goes up (<code>y=</code>), and which column decides the colour (<code>hue=</code>).',R`import pandas as pd
+import seaborn as sns
+df = pd.read_csv("kk.csv").dropna()
+sns.scatterplot(data=df, x="Age", y="Salary", hue="Gender")`,'Scatter <code>Experience</code> (across) and <code>Salary</code> (up), coloured by <code>Department</code>.',R`import pandas as pd
+import seaborn as sns
+df = pd.read_csv("kk.csv").dropna()
+sns.scatterplot(data=df, x="Experience", y="Salary", hue="Department")`,R`ax=need_fig().axes[0]
+assert ax.get_xlabel()=="Experience" and ax.get_ylabel()=="Salary", "x is Experience, y is Salary"
+assert ax.get_legend() is not None and ax.get_legend().get_title().get_text()=="Department", 'Add hue="Department"'`]]
+};
+
 const QUIZ={
 q1:[['axis=0 gives the mean of each…',['row','column','whole matrix'],1],['np.linalg.inv() works only on…',['square matrices','any matrix','1-D arrays'],0],['(value − mean) / SD is called…',['correlation','standardising (z-score)','transpose'],1],['The transpose of a 5×4 matrix has shape…',['5×4','4×5','4×4'],1]],
 q2:[['np.arange(2, 12, 2) gives…',['2 4 6 8 10','2 4 6 8 10 12','2 3 4 … 11'],0],['How many elements are in np.arange(1, 10)?',['10','9','11'],1],['Adding two arrays adds…',['position by position','joins them end to end','only the first values'],0]],
@@ -553,11 +824,16 @@ async function run(code,check){
   return {ok:r[0],out:r[1],msg:r[2],imgs:r[3]};
 }
 
+function plain(m){
+  const tips=[[/IndentationError/,'The spaces at the start of a line are wrong. Lines after a colon need 4 spaces; other lines need none.'],[/SyntaxError/,'Something is missing or extra: check brackets ( ) [ ], quotes " " and colons :'],[/NameError/,'You used a name that was never made. Check spelling and capitals, and that the import line is there.'],[/KeyError/,'That column name is not in the table. Names are case sensitive: print(df.columns).'],[/FileNotFoundError/,'The file name is wrong or the file is not uploaded.'],[/AttributeError/,'That tool does not exist on this object. Check the spelling after the dot.'],[/ModuleNotFoundError|ImportError/,'The library name is spelled wrong.'],[/ValueError/,'The values do not fit, for example arrays of different lengths or a wrong shape.'],[/TypeError/,'You mixed types or gave a tool the wrong kind of input, for example text + number.'],[/LinAlgError/,'This matrix has no inverse (not square, or determinant 0).']];
+  const t=tips.find(x=>x[0].test(m));return t?'In simple words: '+t[1]:'';
+}
 const el=(t,a={},...kids)=>{const e=document.createElement(t);for(const k in a){if(k==='html')e.innerHTML=a[k];else if(k.startsWith('on'))e[k]=a[k];else e.setAttribute(k,a[k])}e.append(...kids);return e};
 const store={get(k){try{return localStorage.getItem('prep_'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('prep_'+k,v)}catch(e){}}};
-function editor(code,label,check,done){
+function editor(code,label,check,done,key){
   const ta=el('textarea',{rows:Math.max(5,Math.min(22,code.split('\n').length+1)),spellcheck:'false','aria-label':label});
-  ta.value=code;
+  ta.value=(key&&store.get(key))||code;
+  if(key)ta.oninput=()=>store.set(key,ta.value);
   ta.onkeydown=e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();ta.setRangeText('    ',ta.selectionStart,ta.selectionEnd,'end')}};
   const out=el('div',{class:'out'});
   const btn=el('button',{class:'run'},label);
@@ -568,6 +844,7 @@ function editor(code,label,check,done){
       out.replaceChildren();
       if(check)out.append(el('p',{class:r.ok?'ok':'no'},r.ok?'✓ Correct!':'✗ Not yet: '+r.msg));
       else if(!r.ok)out.append(el('pre',{class:'no'},r.msg));
+      const tip=r.ok?'':plain(r.msg);if(tip)out.append(el('p',{},tip));
       if(r.out)out.append(el('pre',{},r.out));
       r.imgs.forEach(i=>out.append(el('img',{src:'data:image/png;base64,'+i,alt:'Graph output'})));
       if(check&&done)done(r.ok);
@@ -594,14 +871,33 @@ function uploadCard(){
   return card(h('Data file'),el('p',{},'The real kk file is not included, so this page uses a sample kk.csv (120 made-up employees). Upload your own file to run the code on it. Column names must match the code.'),inp);
 }
 
+function lessons(id){
+  return LESSONS[id].map(([title,why,ex,task,ans,check],i)=>{
+    const key=id+'_L'+i;
+    const sol=el('pre',{},ans);sol.hidden=true;
+    const head=el('h3',{},'Concept '+(i+1)+': '+title+(store.get(key+'_ok')?' ✓':''));
+    const imports='# write your own code below\n';
+    return card(head,el('p',{html:why}),
+      el('p',{html:'<b>Example</b> (press Run, then change numbers and run again)'}),editor(ex,'▶ Run example'),
+      el('p',{html:'<b>Your turn:</b> '+task}),
+      editor(imports,'✓ Check my code',check,ok=>{if(ok){store.set(key+'_ok','1');head.textContent='Concept '+(i+1)+': '+title+' ✓'}},key),
+      el('div',{class:'row'},el('button',{onclick:()=>sol.hidden=!sol.hidden},'Stuck? Show / hide answer')),sol);
+  });
+}
+function basicsView(){
+  return [el('h2',{},'Basics: start here if Python is new'),el('p',{},'Do these five in order. In each one, run the example, then type your own code in the empty box.'),...lessons('basics')];
+}
 function qView(q){
   const question=card(h('Question'),el('div',{},q.text));question.classList.add('q');
   const v=[el('h2',{},q.title),question,card(h('Meaning'),el('p',{html:q.mean}),h('Where to use it'),el('p',{html:q.use}))];
   if(q.data)v.push(uploadCard());
   const steps=card(h('Step by step'));
   q.steps.forEach(([ex,code],i)=>steps.append(el('div',{class:'step'},el('p',{html:'<b>Step '+(i+1)+'.</b> '+ex}),el('pre',{},code))));
-  v.push(steps,card(h('Exam traps'),el('ul',{html:q.traps.map(t=>'<li>'+t+'</li>').join('')})));
-  v.push(card(h('Full answer: run it and change it'),editor(q.steps.map(s=>s[1]).join('\n\n'),'▶ Run')));
+  v.push(el('h2',{},'Part A: learn the concepts'),...lessons(q.id));
+  v.push(el('h2',{},'Part B: solve the question yourself'),card(h('Write your own answer'),el('p',{},'Read the question again, then write the whole answer in the empty box. Run it, read the output or error, fix and run again. Your code is saved on this device.'),el('div',{class:'row'},el('button',{onclick:e=>{const t=e.target.closest('.card').querySelector('.hint');t.hidden=!t.hidden}},'Show / hide hints')),el('ul',{class:'hint',hidden:'',html:q.steps.map(s=>'<li>'+s[0]+'</li>').join('')}),editor('# write your answer here\n','▶ Run my code','',null,q.id+'_own')));
+  const full=el('details',{},el('summary',{},'Open the step by step solution (try Part B first)'));
+  full.append(steps,card(h('Exam traps'),el('ul',{html:q.traps.map(t=>'<li>'+t+'</li>').join('')})),card(h('Full answer: run it and change it'),editor(q.steps.map(s=>s[1]).join('\n\n'),'▶ Run')));
+  v.push(el('h2',{},'Part C: check with the solution'),full,el('h2',{},'Part D: test yourself'));
   const test=editor(q.start,'✓ Check my code',q.check,ok=>{if(ok){store.set('done_'+q.id,'1');tabs()}});
   const sol=el('pre',{},q.ans);sol.hidden=true;
   const show=el('button',{onclick:()=>sol.hidden=!sol.hidden},'Show / hide one answer');
@@ -627,7 +923,7 @@ function quiz(id){
 }
 function startView(){
   return [el('h2',{},'How to use this'),
-    card(el('ol',{html:'<li>Open a question tab (Q1 to Q9). Read <b>Meaning</b> and <b>Where to use it</b>.</li><li>Go through the steps, then press <b>▶ Run</b> on the full answer.</li><li>Do the <b>Live test</b> without looking. A ✓ appears on the tab when your code is correct.</li><li>Finish the quick MCQs, then revise the <b>Cheat sheet</b>.</li>'})),
+    card(el('ol',{html:'<li>New to Python? Do the <b>0. Basics</b> tab first.</li><li>Open a question tab (Q1 to Q9). <b>Part A</b>: learn each concept and type your own code.</li><li><b>Part B</b>: write the whole answer yourself. <b>Part C</b>: compare with the step by step solution.</li><li><b>Part D</b>: do the live test. A ✓ appears on the tab when your code is correct.</li><li>Finish the quick MCQs, then revise the <b>Cheat sheet</b>.</li>'})),
     card(h('Which tool for which question?'),el('div',{class:'scroll',html:'<table><tr><th>If the question says…</th><th>Use</th></tr><tr><td>matrix, transpose, inverse, arange, randint</td><td>NumPy</td></tr><tr><td>upload file, head, tail, missing, frequency</td><td>pandas</td></tr><tr><td>scatter, line, bar, histogram</td><td>matplotlib</td></tr><tr><td>pairplot, heatmap, hue, regression line</td><td>seaborn</td></tr><tr><td>regression summary</td><td>statsmodels</td></tr></table>'}))];
 }
 function cheatView(){
@@ -637,7 +933,7 @@ function cheatView(){
 function playView(){
   return [el('h2',{},'Free playground'),uploadCard(),card(h('Write any Python'),editor('import pandas as pd\ndf = pd.read_csv("kk.csv")\nprint(df.columns.tolist())\nprint(df.head())','▶ Run'))];
 }
-const PAGES=[{id:'start',tab:'Start',make:startView},...Q.map(q=>({id:q.id,tab:q.tab,make:()=>qView(q)})),{id:'cheat',tab:'Cheat sheet',make:cheatView},{id:'play',tab:'Playground',make:playView}];
+const PAGES=[{id:'start',tab:'Start',make:startView},{id:'basics',tab:'0. Basics',make:basicsView},...Q.map(q=>({id:q.id,tab:q.tab,make:()=>qView(q)})),{id:'cheat',tab:'Cheat sheet',make:cheatView},{id:'play',tab:'Playground',make:playView}];
 const made={};let cur='start';
 function tabs(){
   document.getElementById('tabs').replaceChildren(...PAGES.map(p=>el('button',{class:p.id===cur?'on':'',onclick:()=>go(p.id)},p.tab+(store.get('done_'+p.id)?' ✓':''))));
