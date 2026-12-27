@@ -1,427 +1,655 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Macro Exam Trainer</title>
-<meta name="claude:search" content="A macroeconomics exam revision site covering fiscal policy, monetary policy, inflation and the quantity theory of money. Read short lessons, study AD-AS graphs, practise numericals and flashcards, and take multiple choice tests with instant results.">
+<title>Exam Prep: Python Data Analysis</title>
 <style>
-:root{--bg:#f5f6fb;--card:#fff;--ink:#1c2233;--mute:#5d667e;--acc:#3b4fd8;--soft:#eef0ff;--good:#157a43;--goodbg:#e4f6ec;--bad:#b32626;--badbg:#fdeaea;--warn:#fff6da;--line:#dfe2ee}
-@media (prefers-color-scheme:dark){:root{--bg:#12141c;--card:#1b1e29;--ink:#e8eaf4;--mute:#a2a9bf;--acc:#93a0ff;--soft:#262b45;--good:#6fdc9d;--goodbg:#17301f;--bad:#ff9b9b;--badbg:#3a1c1c;--warn:#35301a;--line:#313649}}
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1c2233;--mut:#5d667d;--line:#dde1ec;--acc:#2f5bd3;--good:#137a46;--bad:#b3261e;--code:#111827;--codeink:#e5e9f5;--soft:#eef2ff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c2e;--ink:#e7e9f3;--mut:#a3abc4;--line:#2c3250;--acc:#8ea8ff;--good:#5fd39a;--bad:#ff8a80;--code:#090c16;--soft:#222949}}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.6 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
-header{padding:14px 20px;background:var(--card);border-bottom:1px solid var(--line)}
-header h1{margin:0;font-size:20px}header small{color:var(--mute)}
-nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line)}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 14px}
-button:hover{border-color:var(--acc)}
-button.on,button.go{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
-nav button{white-space:nowrap}
-@media (min-width:700px){nav{flex-wrap:wrap}}
-main{max-width:860px;margin:auto;padding:16px}
-section{display:none}section.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
-h2{margin:6px 0 12px;font-size:22px}h3{margin:0 0 8px;font-size:18px;color:var(--acc)}
-table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--soft)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
+header{padding:14px 16px 0;max-width:920px;margin:auto}
+h1{margin:0;font-size:1.35rem}
+nav{position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:920px;margin:auto}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+button.on,button.run{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+main{max-width:920px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px;min-width:0}
+h2{font-size:1.25rem;margin:4px 0 12px}h3{font-size:1.02rem;margin:0 0 8px}
+.q{background:var(--soft)}.q div{white-space:pre-line}
+pre{background:var(--code);color:var(--codeink);border-radius:8px;padding:10px 12px;overflow-x:auto;font:13.5px/1.5 Consolas,monospace;margin:6px 0}
+textarea{width:100%;background:var(--code);color:var(--codeink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:13.5px/1.5 Consolas,monospace;resize:vertical;white-space:pre}
+code{font-family:Consolas,monospace;background:var(--soft);padding:1px 4px;border-radius:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.out pre{max-height:420px;overflow:auto}
+.out img{display:block;max-width:100%;background:#fff;border-radius:8px;margin-top:8px}
+.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+pre.no{color:#ff8a80;font-weight:400}
+.step{border-left:3px solid var(--acc);padding-left:12px;margin:14px 0;min-width:0}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 .scroll{overflow-x:auto}
-.easy{background:var(--soft);border-radius:8px;padding:8px 12px;margin:8px 0}
-.trick{background:var(--warn);border-radius:8px;padding:8px 12px;margin:8px 0}
-.formula{font:600 17px/1.8 Consolas,monospace;background:var(--soft);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto}
-.graphs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
-figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
-figcaption{font-size:14px}
-svg{width:100%;height:auto;max-width:400px;display:block;margin:auto}
-svg text{fill:var(--ink);font-size:12px}
-.q{border-top:1px solid var(--line);padding:14px 0}
-.q p{margin:0 0 8px;font-weight:600}
-.q label{display:block;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin:5px 0;cursor:pointer}
-.q label.right{background:var(--goodbg);border-color:var(--good)}
-.q label.wrong{background:var(--badbg);border-color:var(--bad)}
-.why{display:none;font-size:15px;color:var(--mute);margin-top:6px}.graded .why{display:block}
-.result{border-radius:12px;padding:16px;margin:12px 0;font-size:17px}
-.pass{background:var(--goodbg)}.fail{background:var(--badbg)}
-input[type=text]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
-.flash{min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;cursor:pointer;white-space:pre-line}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+label.opt{display:block;padding:4px 0;cursor:pointer}
+#status{color:var(--mut);font-size:.9rem;margin:4px 0 8px}
 </style>
 </head>
 <body>
-<header><h1>📚 Macro Exam Trainer — BSBA</h1><small>Learn → Memorise → Test. Exam topics: QTM · Fiscal Policy · Monetary Policy &amp; Taylor Rule · Case Study</small></header>
-<nav id="nav"></nav>
-<main>
-
-<section id="start" data-title="Start here">
-<div class="card"><h3>How to use this (follow the order)</h3>
-<ol>
-<li><b>Basics</b> — read once. Do not skip if your concepts are weak.</li>
-<li><b>Fiscal Policy</b> — your main focus. Read twice.</li>
-<li><b>Tests</b> Part 1 and 2. A result appears after each part.</li>
-<li><b>Monetary</b>, <b>Inflation</b>, <b>QTM</b>, then <b>Graphs</b>.</li>
-<li><b>Numericals</b> — practise until you get 3 correct in a row of each type.</li>
-<li><b>Case Study</b>, then Tests Part 3 to 7.</li>
-<li>Before sleeping: <b>Flashcards</b> and the box below.</li>
-</ol>
-<div class="trick"><b>Memory rule:</b> read a box, close your eyes, say it aloud in your own words, then check. Reading alone does not stick.</div></div>
-<div class="card"><h3>⏱️ 10 lines you must know by heart</h3>
-<ol>
-<li>Fiscal policy = <b>Government</b> uses <b>G</b> (spending) and <b>T</b> (tax).</li>
-<li>Monetary policy = <b>Central bank</b> (SBP) uses <b>interest rate, OMO, CRR</b>.</li>
-<li>Recession → <b>Expansionary</b>: G↑, T↓, rate↓, buy bonds, CRR↓ → AD right.</li>
-<li>Inflation → <b>Contractionary</b>: G↓, T↑, rate↑, sell bonds, CRR↑ → AD left.</li>
-<li><b>M × V = P × Y</b></li>
-<li>Spending multiplier = <b>1 / (1 − MPC)</b>; Tax multiplier = <b>−MPC / (1 − MPC)</b>.</li>
-<li><b>Y = C + I + G + NX</b></li>
-<li>Taylor: <b>FFR = 3 + inf + 0.5(inf − 4) + 0.5(GAP)</b></li>
-<li>Policy lags: <b>R-D-I-I</b> = Recognition, Decision, Implementation, Impact.</li>
-<li>Cost ↑ → SRAS left → <b>stagflation</b>. Demand ↑ → AD right → demand-pull inflation.</li>
-</ol></div>
-<div class="card"><h3>Your scores</h3><div id="scores"></div></div>
-</section>
-
-<section id="abbr" data-title="Abbreviations">
-<div class="card"><h3>Every short form, in easy words</h3>
-<input type="text" id="find" placeholder="Search, e.g. MPC" aria-label="Search abbreviations">
-<div class="scroll"><table id="abbrT"></table></div></div>
-</section>
-
-<section id="basics" data-title="1. Basics">
-<div class="card"><h3>What is an economy trying to do?</h3>
-<p>Three goals: <b>growth</b> (more goods), <b>low unemployment</b> (people have jobs) and <b>stable prices</b> (low inflation).</p></div>
-<div class="card"><h3>Words you must understand</h3><div class="scroll"><table>
-<tr><th>Word</th><th>Meaning</th><th>Easy example</th></tr>
-<tr><td>GDP</td><td>Value of all final goods and services made in a country in one year</td><td>Total "income" of the country</td></tr>
-<tr><td>Nominal GDP</td><td>GDP at current prices (= P × Y)</td><td>Rises even if only prices rise</td></tr>
-<tr><td>Real GDP (Y)</td><td>GDP with price changes removed</td><td>Real quantity produced</td></tr>
-<tr><td>Potential GDP (Yf)</td><td>Output when resources are fully employed</td><td>Factory running at normal full capacity</td></tr>
-<tr><td>Inflation (π)</td><td>Continuous rise in the general price level</td><td>Same Rs 100 buys less</td></tr>
-<tr><td>Unemployment</td><td>Willing and able to work, but no job</td><td>Graduate still searching</td></tr>
-<tr><td>Aggregate Demand (AD)</td><td>Total spending on goods at each price level</td><td>Everyone's shopping together</td></tr>
-<tr><td>Aggregate Supply (AS)</td><td>Total output producers make at each price level</td><td>Everyone's production together</td></tr>
-<tr><td>Disposable income</td><td>Income after tax (Yd = Y − T)</td><td>Money in your pocket</td></tr>
-</table></div></div>
-<div class="card"><h3>Demand side and supply side</h3>
-<div class="formula">AD = C + I + G + NX</div>
-<p><b>C</b> consumption (households), <b>I</b> investment (businesses buying machines, buildings), <b>G</b> government spending, <b>NX</b> exports − imports.</p>
-<ul><li><b>AD slopes down:</b> when prices rise, people can buy less.</li>
-<li><b>SRAS slopes up:</b> higher prices make firms produce more (short run, wages fixed).</li>
-<li><b>LRAS is vertical:</b> in the long run output = potential GDP, whatever the price.</li></ul>
-<div class="easy">💡 <b>Samjho:</b> AD = khareedne wale. AS = banane wale. Jahan dono milte hain, wahan price aur output decide hota hai.</div></div>
-<div class="card"><h3>What shifts the curves?</h3><div class="scroll"><table>
-<tr><th>Curve</th><th>Shifts RIGHT when</th><th>Shifts LEFT when</th></tr>
-<tr><td>AD</td><td>G↑, T↓, interest rate↓, money supply↑, confidence↑, exports↑</td><td>G↓, T↑, interest rate↑, money supply↓, confidence↓</td></tr>
-<tr><td>SRAS</td><td>Oil/wages/input costs↓, better technology</td><td>Oil/wages/input costs↑, floods, war, supply disruption</td></tr>
-<tr><td>LRAS</td><td>More labour, capital, technology, education</td><td>Destruction of resources</td></tr>
-</table></div></div>
-</section>
-
-<section id="fiscal" data-title="2. Fiscal Policy ⭐">
-<div class="card"><h3>Fiscal Policy</h3><p><b>Government uses G (spending) and T (tax) to control economy.</b></p><div class="easy">Finance ministry (Government) apna kharcha badal kar economy ko tez ya slow karti hai.</div></div>
-<div class="card"><h3>Tools</h3><p><b>1. Government Spending (G):</b> directly raises jobs &amp; income (construction, jobs, salaries).</p><p><b>2. Taxation (T):</b> income tax, sales tax. It lowers disposable income → C falls.<br><small>Disposable income = household income after tax. C = consumption (household spending).</small></p></div>
-<div class="card"><h3>Gap 1: Recessionary gap (Economy ↓)</h3><p>Economy moving slowly and producing less than its potential GDP.</p><p>Unemployment ↑ &nbsp; Demand ↓ &nbsp; Inflation ↓</p><p>It can be fixed by <b>Expansionary fiscal policy</b>: an approach by government to close the recessionary gap by increasing AD:</p><div class="formula">G ↑ = create jobs<br>T ↓ = more disposable income<br>AD shifts RIGHT →</div></div>
-<div class="card"><h3>Gap 2: Inflationary gap</h3><p><b>Real GDP &gt; Potential GDP</b></p><p>Prices ↑ very fast &nbsp; Unemployment ↓ &nbsp; Production ↑ &nbsp; Demand ↑ &nbsp; Cost of living ↑ &nbsp; Inflation ↑</p><p>It happens when <b>too much money is chasing too few goods</b>.</p><p><b>To cure: Contractionary fiscal policy</b></p><ul><li>Govt cuts spending</li><li>Tax increases, which reduces disposable income</li></ul><p>So less money is pumped into the economy and prices stop rising so fast.</p><div class="formula">G ↓ / T ↑ → AD shifts LEFT ←</div></div>
-<div class="card"><h3>Remember</h3><div class="scroll"><table><tr><th>Policy</th><th>Meaning</th></tr><tr><td><b>Expansionary</b></td><td>Boost economic growth in recession</td></tr><tr><td><b>Contractionary</b></td><td>Reduce economic growth in inflationary gap</td></tr></table></div></div>
-<div class="graphs" data-graphs="rec,expf,inf,conf"></div>
-<div class="card"><h3>Multiplier: why Rs 1 of spending makes more than Rs 1 of GDP</h3><p>Govt pays builder → builder shops → shop spends again → and so on. This is the <b>ripple effect</b>.</p><div class="formula">MPC + MPS = 1<br>MPS = 1 − MPC<br>K = 1 / (1 − MPC) = 1 / MPS<br>ΔY = K × ΔG</div><p><b>MPC</b> Marginal Propensity to Consume (share of extra income spent). <b>MPS</b> Marginal Propensity to <b>Save</b> (share saved).</p></div>
-<div class="card"><h3>Also asked: types of fiscal policy</h3><div class="scroll"><table><tr><th>Type</th><th>Meaning</th></tr><tr><td>Expansionary</td><td>G↑, T↓</td></tr><tr><td>Contractionary</td><td>G↓, T↑</td></tr><tr><td>Discretionary</td><td>Government deliberately decides and passes a change</td></tr><tr><td>Automatic stabilisers</td><td>Work without a new law: progressive tax, unemployment benefits</td></tr></table></div><p><b>Crowding out:</b> govt borrows → interest rate ↑ → private investment ↓.</p></div>
-<div class="card"><h3>Policy lags (4 types)</h3><div class="scroll"><table><tr><th>Lag</th><th>Delay in</th></tr><tr><td>1. Recognition</td><td>noticing the problem</td></tr><tr><td>2. Decision</td><td>deciding and passing it</td></tr><tr><td>3. Implementation</td><td>putting it into action</td></tr><tr><td>4. Impact</td><td>the economy responding</td></tr></table></div></div>
-</section>
-
-<section id="money" data-title="3. Monetary Policy ⭐">
-<div class="card"><h3>Monetary Policy</h3><p><b>The central bank (SBP) controls money supply &amp; interest.</b></p><div class="easy">State Bank paise ki supply aur interest rate badal kar economy ko tez ya slow karta hai.</div></div>
-<div class="card"><h3>Monetary vs Fiscal</h3><div class="scroll"><table><tr><th></th><th>Monetary policy</th><th>Fiscal policy</th></tr><tr><td>Who</td><td>State Bank</td><td>Government</td></tr><tr><td>How</td><td>Control money supply and adjust interest rate to influence borrowing &amp; spending</td><td>Tax &amp; spending</td></tr><tr><td>Used for</td><td>Control inflation</td><td>Control inflation</td></tr><tr><td>Best for</td><td>Fine tuning the economy</td><td>Deeper recession &amp; expansionary periods</td></tr></table></div></div>
-<div class="card"><h3>Tools</h3><div class="scroll"><table><tr><th>Tool</th><th>Easy meaning</th><th>To boost</th><th>To slow</th></tr><tr><td><b>Policy rate</b> (interest)</td><td>Price of borrowing</td><td>Lower it</td><td>Raise it</td></tr><tr><td><b>OMO</b> (Open Market Operations)</td><td>SBP buys/sells T-bills and government securities</td><td>SBP <b>buys</b> → money into banks</td><td>SBP <b>sells</b> → money out</td></tr><tr><td><b>CRR</b> (Cash Reserve Requirement)</td><td>% of deposits banks must keep with SBP</td><td>Lower it</td><td>Raise it</td></tr></table></div><div class="easy"><b>Buy = money In = Grow. Sell = money Out = Slow.</b></div></div>
-<div class="card"><h3>Gap 1: Recessionary gap (Economy ↓)</h3><p>Economy producing less than potential GDP. Unemployment ↑, demand ↓, inflation ↓.</p><p>Fixed by <b>Expansionary monetary policy</b>: SBP increases money supply to increase AD.</p><ul><li>Policy rate ↓ → loans cheaper → businesses invest, people spend</li><li>SBP buys T-bills → banks get more money</li><li>CRR ↓ → banks can lend more</li></ul><div class="formula">Money supply ↑ → interest ↓ → I ↑, C ↑ → AD RIGHT → GDP ↑, jobs ↑</div></div>
-<div class="card"><h3>Gap 2: Inflationary gap</h3><p>Real GDP &gt; potential GDP. Prices ↑ very fast, unemployment ↓, demand ↑.</p><p>Fixed by <b>Contractionary monetary policy</b>: SBP reduces money supply to reduce AD.</p><ul><li>Policy rate ↑ → loans costly → less borrowing</li><li>SBP sells T-bills → money leaves banks</li><li>CRR ↑ → banks can lend less</li></ul><div class="formula">Money supply ↓ → interest ↑ → I ↓, C ↓ → AD LEFT → inflation ↓</div></div>
-<div class="graphs" data-graphs="expf,conf,ms,inv"></div>
-<div class="card"><h3>Effect of interest rate</h3><div class="scroll"><table><tr><th>Interest rate</th><th>Investment</th><th>Unemployment</th><th>Growth</th><th>Inflation</th></tr><tr><td><b>Rises ↑</b></td><td>↓</td><td>↑</td><td>↓</td><td>↓</td></tr><tr><td><b>Falls ↓</b></td><td>↑</td><td>↓</td><td>↑</td><td>↑</td></tr></table></div><p>Easy: costly loan → no new factory → fewer jobs → slow growth.</p></div>
-<div class="card"><h3>Monetary base</h3><p>Total money created by the central bank: currency in circulation + vault cash + commercial bank reserves with SBP.</p><div class="formula">Money multiplier = 1 / CRR</div></div>
-<div class="card"><h3>Money Targeting</h3><p>The central bank sets a target for money supply growth to control inflation. If money supply grows faster than production, it can lead to higher prices and inflation.</p><p><b>Other strategies:</b></p><ul><li><b>Monetary base targeting:</b> control the monetary base</li><li><b>Exchange-rate targeting:</b> maintains a fixed exchange rate</li><li><b>Inflation targeting:</b> keeps inflation near a set target</li></ul></div>
-<div class="card"><h3>Taylor Rule</h3><p>A guideline that helps the central bank decide what interest rate to set based on two things:</p><p><b>1) Inflation:</b> if inflation increases, the central bank should increase interest rates.</p><p><b>2) Output gap:</b> if actual GDP is below potential GDP, the central bank may lower the interest rate to support the economy.</p><div class="formula">FFR = 2.6 + 1.6(inf) + 0.5(GAP) &nbsp; — Version 1<br>FFR = 3 + inf + 0.5(inf − 4) + 0.5(GAP) &nbsp; — Version 2</div><p><b>FFR</b> = Federal Funds Rate (US policy interest rate). <b>inf</b> = inflation.</p><div class="trick">The two versions give different answers. Use the one the question names. If it names none, use <b>Version 2</b> (the one solved in the class notes).</div></div>
-<div class="card"><h3>Output Gap</h3><p>The difference between actual GDP and potential GDP.</p><div class="formula">Gap = (Actual GDP − Potential GDP) / Potential GDP × 100</div><ul><li><b>Negative output gap:</b> actual GDP is lower than potential. Producing below capacity.</li><li><b>Positive output gap:</b> actual GDP is higher than potential. Producing above its normal capacity.</li></ul></div>
-</section>
-
-<section id="taylor" data-title="Taylor Rule ⭐">
-<div class="card"><h3>Taylor Rule</h3><p>A guideline that helps the central bank decide what interest rate to set based on two things:</p><p><b>1) Inflation:</b> if inflation increases, the central bank should increase interest rates.</p><p><b>2) Output gap:</b> if actual GDP (Gross Domestic Product) is below potential GDP, the central bank may lower the interest rate to support the economy.</p></div>
-<div class="card"><h3>FFR (Federal Funds Rate) formula</h3><p>FFR is the US policy interest rate.</p><div class="formula">Version 1: FFR = 2.6 + 1.6(inf) + 0.5(GAP)<br>Version 2: FFR = 3 + inf + 0.5(inf − 4) + 0.5(GAP)</div><p>inf (inflation rate), GAP (output gap), 4 (target inflation).</p><div class="trick">Use the version the question names. If it names none, use <b>Version 2</b> (solved in the class notes).</div></div>
-<div class="card"><h3>Output gap formula</h3><div class="formula">GAP = (Actual GDP − Potential GDP) / Potential GDP × 100</div><ul><li><b>Negative gap:</b> actual is below potential (producing below capacity) → rate can be lower.</li><li><b>Positive gap:</b> actual is above potential (producing above normal capacity) → rate should be higher.</li></ul></div>
-<div class="card"><h3>Steps to solve</h3><ol><li>Write inflation and output gap.</li><li>Write the formula.</li><li>Put the numbers in.</li><li>Solve the brackets first, then add. Write %.</li></ol></div>
-<div class="card"><h3>Example 1</h3><p><b>Question:</b> The inflation rate is 8% and the output gap is 2%. Find the FFR (Federal Funds Rate).</p><div class="formula">FFR (Federal Funds Rate) = 3 + inf (inflation) + 0.5(inf − 4) + 0.5(GAP (output gap))<br>FFR = 3 + 8 + 0.5(8 − 4) + 0.5(2)<br>= 3 + 8 + 2 + 1 = <b>14%</b></div><div class="easy"><b>Samjho:</b> High inflation means a high interest rate.</div></div>
-<div class="card"><h3>Example 2</h3><p><b>Question:</b> The output gap is 3% and the inflation rate is 8%. Find the FFR (Federal Funds Rate).</p><div class="formula">FFR (Federal Funds Rate) = 3 + inf (inflation) + 0.5(inf − 4) + 0.5(GAP (output gap))<br>FFR = 3 + 8 + 0.5(8 − 4) + 0.5(3)<br>= 3 + 8 + 2 + 1.5 = <b>14.5%</b></div><div class="easy"><b>Samjho:</b> A bigger positive gap raises the rate a little more.</div></div>
-</section>
-<section id="infl" data-title="4. Inflation">
-<div class="card"><h3>Demand-pull vs cost-push</h3><div class="scroll"><table>
-<tr><th></th><th>Demand-pull</th><th>Cost-push</th></tr>
-<tr><td>Cause</td><td>Too much demand ("too much money chasing too few goods")</td><td>Production costs rise (oil, wages, raw material, currency depreciation)</td></tr>
-<tr><td>Curve</td><td>AD shifts <b>right</b></td><td>SRAS shifts <b>left</b></td></tr>
-<tr><td>Price</td><td>↑</td><td>↑</td></tr>
-<tr><td>Output</td><td>↑</td><td>↓</td></tr>
-<tr><td>Unemployment</td><td>↓</td><td>↑</td></tr>
-<tr><td>Policy</td><td>Contractionary works well</td><td>Hard: tightening lowers prices but worsens jobs</td></tr>
-</table></div>
-<p><b>Stagflation</b> = <b>stag</b>nation + in<b>flation</b>: high inflation, falling output and rising unemployment together.</p>
-<div class="easy">💡 <b>Pull</b> = buyers prices ko upar kheenchte hain. <b>Push</b> = cost prices ko neeche se dhakka deti hai.</div></div>
-<div class="graphs" data-graphs="dp,cp"></div>
-</section>
-
-<section id="qtm" data-title="5. QTM ⭐">
-<div class="card"><h3>Quantity Theory of Money</h3><p>Quantity theory of money (QTM) is an economic framework stated that the general price level of goods and services is directly proportional to money in circulation.</p><div class="formula">M × V = P × Y</div><p>M = Money supply<br>V = Velocity of money<br>P = Price level<br>Y = Real output</p><div class="formula">P = MV / Y<br>Y = MV / P</div><p><b>Conclusion:</b> When money supply increases faster than the production, the general price level usually increases causing inflation.</p></div>
-<div class="card"><h3>Numerical</h3><div class="scroll"><table><tr><th></th><th>2025</th><th>2026</th></tr><tr><td>Quantity of Money (M)</td><td>2.9 billions</td><td>3.3 billions</td></tr><tr><td>Real GDP (dollars)</td><td>11 billions</td><td>Y</td></tr><tr><td>Price level (P)</td><td>P</td><td>54</td></tr><tr><td>Velocity of circulation (V)</td><td>4.5</td><td>−4.61</td></tr></table></div><p><b>Year 2025</b></p><div class="formula">M × V = P × Y<br>P = M × V / Y<br>P = 2.9 × 4.5 / 11 = 1.18 (1.19 if rounded)</div><p><b>Year 2026</b></p><div class="formula">Y = M × V / P<br>Y = 3.3 × (−4.61) / 54<br>Y = $ −0.28</div></div>
-</section>
-
-<section id="graphsec" data-title="6. Graphs">
-<div class="card"><h3>How to draw any AD–AS graph in 4 steps</h3><ol>
-<li>Axes: vertical = Price level (P), horizontal = Real GDP (Y).</li>
-<li>Draw AD (down), SRAS (up), LRAS (straight vertical at Yf).</li>
-<li>Shift only the curve that the story changes. Name it AD2 or SRAS2.</li>
-<li>Mark the new point E2, then P2 and Y2 with dotted lines. Write one line explaining.</li></ol></div>
-<div class="graphs" data-graphs="eq,rec,inf,expf,conf,dp,cp,case,ms,inv"></div>
-</section>
-
-<section id="num" data-title="7. Numericals ⭐">
-<div class="card"><h3>📄 One formula sheet (with every short form)</h3><div class="scroll"><table><tr><th>Formula</th><th>Short forms</th><th>Use it when asked</th></tr><tr><td><b>M × V = P × Y</b><br>P = MV/Y<br>Y = MV/P<br>V = PY/M<br>M = PY/V</td><td>M (Money supply)<br>V (Velocity of money)<br>P (Price level)<br>Y (real output, i.e. real Gross Domestic Product)</td><td>find price, output, money or velocity</td></tr><tr><td><b>MPC = ΔC / ΔY</b></td><td>MPC (Marginal Propensity to Consume)<br>Δ (delta: change in)<br>C (Consumption)<br>Y (income)</td><td>"spending rose by… when income rose by…"</td></tr><tr><td><b>MPS = 1 − MPC</b></td><td>MPS (Marginal Propensity to Save)<br>MPC (Marginal Propensity to Consume)</td><td>find saving share</td></tr><tr><td><b>K = 1/(1 − MPC) = 1/MPS</b></td><td>K (expenditure multiplier)<br>MPC (Marginal Propensity to Consume)<br>MPS (Marginal Propensity to Save)</td><td>how many times spending grows</td></tr><tr><td><b>ΔY = K × ΔG</b></td><td>ΔY (change in GDP (Gross Domestic Product))<br>ΔG (change in Government spending)<br>K (expenditure multiplier)</td><td>G changes, find GDP</td></tr><tr><td><b>ΔG = ΔY / K</b></td><td>ΔG (change in Government spending)<br>ΔY (change in GDP: here, the gap)<br>K (expenditure multiplier)</td><td>"how much should G increase?"</td></tr><tr><td><b>New GDP = Old GDP + ΔY</b></td><td>GDP (Gross Domestic Product)<br>ΔY (change in GDP)</td><td>"new equilibrium GDP"</td></tr><tr><td><b>ΔY net = K (ΔG − ΔI)</b></td><td>ΔY net (net change in GDP)<br>K (expenditure multiplier)<br>ΔG (change in Government spending)<br>ΔI (change in Investment: here, the fall)<br>I (Investment)</td><td>crowding out</td></tr><tr><td><b>C = a + MPC(Y − T)</b></td><td>C (Consumption)<br>a (autonomous consumption: spending even with zero income)<br>MPC (Marginal Propensity to Consume)<br>Y (income)<br>T (Tax)<br>(Y − T) (disposable income)</td><td>consumption function: the number before (Y − T) is MPC</td></tr><tr><td><b>Y = C + I + G + NX</b></td><td>Y (GDP (Gross Domestic Product))<br>C (Consumption)<br>I (Investment)<br>G (Government spending)<br>NX (Net Exports: exports − imports)</td><td>total GDP</td></tr><tr><td><b>Gap = (Actual − Potential)/Potential × 100</b></td><td>Gap (output gap)<br>GDP (Gross Domestic Product)</td><td>output gap in %</td></tr><tr><td><b>FFR = 3 + inf + 0.5(inf − 4) + 0.5(GAP)</b><br>(Version 1: 2.6 + 1.6 inf + 0.5 GAP)</td><td>FFR (Federal Funds Rate)<br>inf (inflation rate)<br>4 (target inflation)<br>GAP (output gap)</td><td>Taylor rule: find interest rate</td></tr><tr><td><b>Tax multiplier = −MPC/(1 − MPC)</b></td><td>MPC (Marginal Propensity to Consume)<br>GDP (Gross Domestic Product)<br>minus sign: tax up, GDP down</td><td>tax changes</td></tr><tr><td><b>Money multiplier = 1/CRR</b></td><td>CRR (Cash Reserve Requirement)</td><td>money created by banks</td></tr></table></div></div><h2>Solved numericals from your notes</h2><p>Every time: <b>1)</b> write what is given, <b>2)</b> pick the formula, <b>3)</b> put numbers, <b>4)</b> write the unit.</p><div class="card"><h3>Q1. Find MPS (Marginal Propensity to Save)</h3><p><b>Question:</b> In an economy, the MPC (Marginal Propensity to Consume) is 0.6. Find the MPS (Marginal Propensity to Save).</p><div class="formula">MPC + MPS = 1<br>MPS = 1 − 0.6 = <b>0.4</b></div><div class="easy"><b>Samjho:</b> Out of every extra Rs 1, 60 paisa is spent, so 40 paisa is saved.</div></div><div class="card"><h3>Q2. Find the multiplier K</h3><p><b>Question:</b> In an economy, the MPS (Marginal Propensity to Save) is 0.25. Find the value of K (the expenditure multiplier).</p><div class="formula">K = 1 / MPS = 1 / 0.25 = <b>4</b></div><div class="easy"><b>Samjho:</b> Rs 1 of new spending creates Rs 4 of GDP.</div></div><div class="card"><h3>Q3. Find MPC (Marginal Propensity to Consume)</h3><p><b>Question:</b> When income rises by ΔY (change in income) = 1000, consumption rises by ΔC (change in Consumption) = 600. Find the MPC (Marginal Propensity to Consume).</p><div class="formula">MPC = ΔC / ΔY = 600 / 1000 = <b>0.6</b></div><div class="easy"><b>Samjho:</b> Income rose 1000, spending rose 600, so 60% was spent.</div></div><div class="card"><h3>Q4. Find price level</h3><p><b>Question:</b> In an economy, M (Money supply) = 100, V (Velocity of money) = 5 and Y (real output) = 250. Using the QTM (Quantity Theory of Money) equation M × V = P × Y, find P (the Price level).</p><div class="formula">M × V = P × Y<br>P = 100 × 5 / 250 = <b>2</b></div><div class="easy"><b>Samjho:</b> P is wanted, so move Y to the other side (divide).</div></div><div class="card"><h3>Q5. Find FFR (Federal Funds Rate)</h3><p><b>Question:</b> The inflation rate (inf) is 8% and the output gap (GAP) is 2%. Using the Taylor Rule, find the FFR (Federal Funds Rate).</p><div class="formula">Formula: FFR (Federal Funds Rate) = 3 + inf (inflation) + 0.5(inf − 4) + 0.5(GAP (output gap))<br>FFR = 3 + 8 + 0.5(8 − 4) + 0.5(2)<br>= 3 + 8 + 2 + 1 = <b>14%</b></div><div class="easy"><b>Samjho:</b> Solve the brackets first, then add.</div></div><div class="card"><h3>Q6. Find FFR (Federal Funds Rate)</h3><p><b>Question:</b> The output gap (GAP) is 3% and the inflation rate (inf) is 8%. Using the Taylor Rule, find the FFR (Federal Funds Rate).</p><div class="formula">Formula: FFR (Federal Funds Rate) = 3 + inf (inflation) + 0.5(inf − 4) + 0.5(GAP (output gap))<br>FFR = 3 + 8 + 0.5(8 − 4) + 0.5(3)<br>= 3 + 8 + 2 + 1.5 = <b>14.5%</b></div><div class="easy"><b>Samjho:</b> Same steps as Q5; only the gap changed.</div></div><div class="card"><h3>Q7. Crowding out</h3><p><b>Question:</b> An economy has an MPC (Marginal Propensity to Consume) of 0.75. To close a recessionary gap, the government increases spending by 200 billion, financed entirely by borrowing.<br>(1) Calculate the maximum potential increase in real GDP (Gross Domestic Product), assuming zero crowding out.<br>(2) Suppose the resulting rise in real interest rates reduces private investment spending by 60 billion. What is the actual net change in real GDP (Gross Domestic Product) after accounting for crowding out?</p><div class="formula">(1) K = 1/(1 − 0.75) = 4<br>ΔY = K × ΔG = 4 × 200 = <b>800 billion</b><br><br>(2) ΔY net = K(ΔG − ΔI) = 4(200 − 60) = <b>560 billion</b><br>Check: 800 − 4 × 60 = 800 − 240 = 560</div><div class="easy"><b>Samjho:</b> Government adds 200 but private firms remove 60, so only 140 is really new.</div></div><div class="card"><h3>Q8. Close the recessionary gap</h3><p><b>Question:</b> In a closed economy with no taxes, households spend 75 cents out of every additional dollar of disposable income. The economy is in a recessionary gap: actual GDP (Gross Domestic Product) is 400 billion below potential GDP.<br>(1) Find the MPS (Marginal Propensity to Save) and the expenditure multiplier (K).<br>(2) Find the required ΔG (change in Government spending) to close the recessionary gap, meaning how much government spending should be increased.</p><div class="formula">(1) MPS = 1 − 0.75 = 0.25<br>K = 1/0.25 = 4<br><br>(2) ΔG = ΔY / K = 400 / 4 = <b>100 billion</b></div><div class="easy"><b>Samjho:</b> No need to spend 400; the multiplier turns 100 into 400.</div></div><div class="card"><h3>Q9. New equilibrium GDP</h3><p><b>Question:</b> The consumption function is C (Consumption) = 160 + 0.6(Y − T), where Y is income and T is Tax. The initial equilibrium real GDP (Gross Domestic Product) is 1000 billion, and government purchases increase by ΔG (change in Government spending) = 50 billion.<br>(1) Identify the MPC (Marginal Propensity to Consume) and calculate the government expenditure multiplier (K).<br>(2) Calculate the change in equilibrium real GDP, ΔY (change in Gross Domestic Product).<br>(3) Determine the new equilibrium level of real GDP (Y new).</p><div class="formula">(1) MPC = 0.6 (number before the bracket)<br>K = 1/(1 − 0.6) = <b>2.5</b><br>(2) ΔY = 2.5 × 50 = <b>125 billion</b><br>(3) New GDP = 1000 + 125 = <b>1125 billion</b></div><div class="easy"><b>Samjho:</b> 160 is not needed for the multiplier. Do not get confused by it.</div></div><div class="card"><h3>Q10. QTM (Quantity Theory of Money), two years</h3><p><b>Question:</b> Use the QTM (Quantity Theory of Money) equation M × V = P × Y and the table below.<br>(1) For 2025, find P (the Price level).<br>(2) For 2026, find Y (real GDP (Gross Domestic Product)).</p><div class="scroll"><table><tr><th></th><th>2025</th><th>2026</th></tr><tr><td>M (Quantity of Money)</td><td>2.9 billions</td><td>3.3 billions</td></tr><tr><td>Y (Real Gross Domestic Product, dollars)</td><td>11 billions</td><td>Y</td></tr><tr><td>P (Price level)</td><td>P</td><td>54</td></tr><tr><td>V (Velocity of circulation)</td><td>4.5</td><td>−4.61</td></tr></table></div><div class="formula">2025: P = 2.9 × 4.5 / 11 = <b>1.18</b><br>2026: Y = 3.3 × (−4.61) / 54 = <b>−0.28</b></div><div class="easy"><b>Samjho:</b> Missing letter goes alone on one side.</div></div>
-<h2>Now you try</h2>
-<div class="card"><h3>Practice machine — new numbers every time</h3><div class="row" id="numTypes"></div></div>
-<div class="card"><div id="numQ">Pick a type above.</div>
-<div class="row" id="numAns" hidden><input type="text" id="numIn" inputmode="decimal" placeholder="Your answer" aria-label="Your answer"><button class="go" id="numCheck">Check</button><button id="numSteps">Show steps</button><button id="numNext">New question</button></div>
-<div id="numOut"></div></div>
-</section>
-
-<section id="case" data-title="8. Case Study ⭐">
-<div class="card"><h3>Supply Shocks and Policy Response in "Econoland"</h3><p>Teacher's case study, one line at a time.</p><div class="scroll"><table><tr><th>Line from the case</th><th>Easy meaning</th><th>Exam point</th></tr><tr><td>"Econoland is a mid-sized economy operating at its full-employment output (LRAS)…"</td><td>The country is producing as much as it normally can. Almost everyone who wants a job has one.</td><td>Start: AD = SRAS = LRAS</td></tr><tr><td>"…with a stable inflation rate of 3%."</td><td>Prices rise slowly and steadily.</td><td>Starting inflation = 3%</td></tr><tr><td>"In early 2026, two major economic events occur simultaneously."</td><td>Two things happen at the same time.</td><td>Two curves will move</td></tr><tr><td>"A geopolitical conflict disrupts global oil shipping routes…"</td><td>War or tension stops oil ships from moving normally.</td><td>Supply problem</td></tr><tr><td>"…causing energy and transportation costs to surge by 40%."</td><td>Making and moving goods becomes much costlier.</td><td>SRAS shifts LEFT (cost-push)</td></tr><tr><td>"Ahead of a national election, the government passes a large infrastructure bill…"</td><td>Government spends a lot on roads and buildings to please voters.</td><td>G ↑ → AD right</td></tr><tr><td>"…and cuts personal income taxes to boost household disposable income."</td><td>People keep more money and spend more.</td><td>T ↓ → C ↑ → AD right</td></tr><tr><td>"Unemployment initially ticks up due to higher business costs…"</td><td>Firms find production expensive, so they hire less.</td><td>Effect of SRAS left</td></tr><tr><td>"…rapid government spending is creating severe upward pressure on consumer prices."</td><td>Too much spending pushes prices up fast.</td><td>Demand-pull inflation</td></tr></table></div></div>
-<div class="graphs" data-graphs="case"></div>
-<div class="card"><h3>Result in one look</h3><div class="scroll"><table><tr><th>Event</th><th>Curve</th><th>Price</th><th>Output</th></tr><tr><td>Oil cost +40%</td><td>SRAS left</td><td>↑</td><td>↓</td></tr><tr><td>G↑ and T↓</td><td>AD right</td><td>↑</td><td>↑</td></tr><tr><td><b>Both</b></td><td></td><td><b>↑ for sure</b></td><td><b>Uncertain</b></td></tr></table></div><p>Rising prices + rising unemployment = <b>stagflation</b> risk.</p></div>
-<div class="card"><h3>Teacher's practice questions</h3><p><b>1. How does the 40% surge in energy and transportation costs initially affect Econoland's AD-AS model?</b></p><p>A) AD shifts right &nbsp; B) SRAS shifts left &nbsp; C) LRAS shifts right &nbsp; D) SRAS shifts right</p><details><summary>Show answer</summary><p><b>B. SRAS shifts to the left.</b> Higher input costs: energy and transport are key production inputs, so costs rise for firms. This negative supply shock makes production less profitable at every price level.</p></details><p><b>2. Rising inflation with falling output and rising unemployment (from a negative supply shock) is called?</b></p><p>A) Deflationary gap &nbsp; B) Demand-pull inflation &nbsp; C) Stagflation &nbsp; D) Secular stagnation</p><details><summary>Show answer</summary><p><b>C. Stagflation.</b> A leftward SRAS shift gives a higher price level (cost-push inflation) and lower real GDP (stagnant growth).</p></details></div>
-<div class="card"><h3>Other likely questions</h3><details><summary>Which policy is the stimulus?</summary><p>Expansionary, discretionary fiscal policy.</p></details><details><summary>What is the central bank's problem?</summary><p>Raising rates lowers inflation but raises unemployment. Cutting rates helps jobs but raises inflation.</p></details><details><summary>What would you recommend?</summary><p>Raise the policy rate gradually, delay the broad tax cut, help poor households directly, and improve supply (energy, transport).</p></details></div>
-</section>
-
-<section id="cards" data-title="9. Flashcards">
-<div class="card"><p id="cardInfo"></p><div class="flash" id="flash" role="button" tabindex="0"></div>
-<div class="row"><button class="go" id="knew">✅ I knew it</button><button id="again">🔁 Show again later</button><button id="restart">Restart</button></div></div>
-</section>
-
-<section id="tests" data-title="📝 Tests">
-<div class="card"><h3>Choose a part</h3><p>Answer all, press <b>Show my result</b>. Explanations appear for every question. Pass mark 80%.</p><div class="row" id="parts"></div></div>
-<div class="card" id="quiz" hidden></div>
-</section>
-</main>
-
+<header><h1>Exam Prep: Python Data Analysis</h1><div id="status">Python starts when you first press Run (needs internet, can take up to a minute).</div></header>
+<nav><div id="tabs"></div></nav>
+<main id="main"></main>
 <script>
-const $=s=>document.querySelector(s);
-const store={get(){try{return JSON.parse(localStorage.getItem('macroScores'))||{}}catch(e){return{}}},set(v){try{localStorage.setItem('macroScores',JSON.stringify(v))}catch(e){}}};
+const R=String.raw;
+const Q=[
+{id:'q1',tab:'Q1 Matrix',title:'Q1. Matrix: mean, SD (Standard Deviation), broadcasting, transpose, inverse',
+text:`Given below is a matrix. Compute column wise mean and standard deviation (SD).
+Broadcast through columns using (value – Mean)/SD.
+Compute Transpose of the matrix.
+Compute Inverse of the matrix.
 
-/* tabs */
-document.querySelectorAll('section').forEach(s=>{
-  const b=document.createElement('button');b.textContent=s.dataset.title;b.dataset.for=s.id;
-  b.onclick=()=>show(s.id);$('#nav').appendChild(b);});
-function show(id){
-  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.for===id));
-  scrollTo(0,0);}
+M = [[11, 8, 17, 19], [15, 12, 17, 9], [11, 14, 7, 11], [15, 15, 12, 9], [8, 12, 12, 7]]`,
+mean:`A matrix is a table of numbers (rows and columns). <b>Mean</b> = average. <b>SD (Standard Deviation)</b> = how far values are spread from the mean. <b>(value − mean) / SD</b> is called standardising, or z-score. <b>Broadcasting</b> = NumPy applies one row of means to every row of the table automatically, so no loop is needed. <b>Transpose</b> = rows become columns. <b>Inverse</b> = the matrix version of "1 divided by".`,
+use:`Standardising is used before comparing things with different units (salary in thousands vs age in years) and before machine learning. Transpose and inverse are used to solve equations and inside regression.`,
+steps:[
+['Import NumPy (Numerical Python) and type the matrix. Each inner [ ] is one row. This matrix is 5 rows × 4 columns.',R`import numpy as np
+M = np.array([[11, 8, 17, 19],
+              [15, 12, 17, 9],
+              [11, 14, 7, 11],
+              [15, 15, 12, 9],
+              [8, 12, 12, 7]])
+print("Shape:", M.shape)`],
+['<code>axis=0</code> means "go down the rows", so you get one answer per <b>column</b>. <code>axis=1</code> would give one per row.',R`mean = M.mean(axis=0)
+sd = M.std(axis=0)
+print("Mean:", mean)
+print("SD:", sd)`],
+['Broadcasting: M is 5×4 and mean has 4 numbers, so NumPy subtracts it from every row.',R`Z = (M - mean) / sd
+print("Standardised matrix:\n", Z.round(3))`],
+['<code>.T</code> gives the transpose (4×5).',R`T = M.T
+print("Transpose:\n", T)`],
+['<b>Trap:</b> only a <b>square</b> matrix (rows = columns) has an inverse. M is 5×4, so <code>np.linalg.inv(M)</code> gives an error. Use <code>pinv</code> (pseudo-inverse) and write this reason in your answer.',R`try:
+    np.linalg.inv(M)
+except np.linalg.LinAlgError as e:
+    print("inv() fails:", e)
+inv = np.linalg.pinv(M)
+print("Pseudo-inverse (4 x 5):\n", inv.round(4))`]],
+traps:['It is <code>np.linalg.inv</code> (linear algebra), not "linlag".','<code>np.std</code> divides by n. Pandas <code>.std()</code> divides by n−1, so the two answers differ. For n−1 in NumPy write <code>M.std(axis=0, ddof=1)</code>. Use the one your teacher used in class.'],
+task:'Make <code>M2 = np.array([[2,4],[6,8],[1,3]])</code>. Store the column means in <code>mean</code>, column SD in <code>sd</code>, standardised values in <code>Z</code>, transpose in <code>T</code>.',
+start:'import numpy as np\n',
+check:R`need("M2","mean","sd","Z","T")
+m=np.array([[2,4],[6,8],[1,3]])
+same("M2",M2,m); same("mean",mean,m.mean(0))
+d = 1 if np.allclose(sd, m.std(0, ddof=1)) else 0
+same("sd",sd,m.std(0,ddof=d))
+same("Z",Z,(m-m.mean(0))/m.std(0,ddof=d)); same("T",T,m.T)`,
+ans:R`import numpy as np
+M2 = np.array([[2,4],[6,8],[1,3]])
+mean = M2.mean(axis=0)
+sd = M2.std(axis=0)
+Z = (M2 - mean) / sd
+T = M2.T`},
 
-/* abbreviations */
-const AB=[['AD','Aggregate Demand','Total spending in the economy'],['AS','Aggregate Supply','Total output produced'],['SRAS','Short-Run Aggregate Supply','Upward sloping supply'],['LRAS','Long-Run Aggregate Supply','Vertical line at full employment'],['GDP','Gross Domestic Product','Value of final goods and services in a year'],['RGDP','Real GDP','GDP without price changes'],['NGDP','Nominal GDP','GDP at current prices = P × Y'],['Yf / Y*','Full-employment (potential) output','Normal maximum output'],['Y','Real output / income','Quantity produced'],['Yd','Disposable income','Y − T'],['P','Price level','Average of prices'],['C','Consumption','Household spending'],['I','Investment','Business spending on capital'],['G','Government spending','Government purchases'],['T','Taxes','Money government collects'],['TR','Transfer payments','Payments without work, e.g. pension'],['NX','Net exports','Exports − imports'],['X / M','Exports / Imports (in trade formulas)','In MV = PY, M means money supply'],['M / MS','Money supply','Total money in the economy'],['MD','Money demand','Money people want to hold'],['V','Velocity of money','Times a rupee is spent per year'],['QTM','Quantity Theory of Money','MV = PY'],['MPC','Marginal Propensity to Consume','Share of extra income spent'],['MPS','Marginal Propensity to Save','Share of extra income saved; 1 − MPC'],['FP','Fiscal Policy','Government spending and tax'],['MP','Monetary Policy','Central bank money and interest rate'],['SBP','State Bank of Pakistan','Central bank of Pakistan'],['CB','Central Bank','Controls money supply'],['OMO','Open Market Operations','Buying and selling government securities'],['T-bill','Treasury bill','Short-term government borrowing paper'],['CRR','Cash Reserve Requirement / Ratio','Share of deposits banks keep with SBP'],['MB','Monetary Base','Currency + bank reserves'],['FFR','Federal Funds Rate','US overnight interbank rate'],['π','Inflation rate','Greek letter pi'],['GAP','Output gap','(Actual − Potential) / Potential × 100'],['K','Expenditure multiplier','1 / (1 − MPC)'],['inf','Inflation rate','Used in the Taylor rule'],['Δ','Change in','Greek letter delta'],['CPI','Consumer Price Index','Measures consumer prices'],['BISP','Benazir Income Support Programme','Transfer payment example']];
-function abbr(q=''){q=q.toLowerCase();$('#abbrT').innerHTML='<tr><th>Short</th><th>Full form</th><th>Easy meaning</th></tr>'+AB.filter(r=>r.join(' ').toLowerCase().includes(q)).map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');}
-$('#find').oninput=e=>abbr(e.target.value);abbr();
+{id:'q2',tab:'Q2 arange',title:'Q2. Two arrays with np.arange',
+text:`Create two arrays using np.arange(start, end, step). Each array contains 10 elements. Then add these two arrays into a new one. Finally, print all three arrays.`,
+mean:`An <b>array</b> is a list of numbers that you can do maths on all at once. <code>np.arange(start, end, step)</code> = begin at start, keep adding step, stop <b>before</b> end.`,
+use:`Making number sequences: years, months, x-axis values for graphs, serial numbers.`,
+steps:[
+['Number of elements = (end − start) / step. For 10 elements with step 1: end = start + 10. With step 2: end = start + 20.',R`import numpy as np
+a = np.arange(1, 11, 1)     # 1 to 10
+b = np.arange(10, 30, 2)    # 10 to 28`],
+['Adding two arrays adds them position by position: first + first, second + second.',R`c = a + b
+print("a =", a)
+print("b =", b)
+print("c =", c)
+print(len(a), len(b), len(c))`]],
+traps:['The end value is <b>not</b> included: <code>np.arange(1,10)</code> has only 9 numbers.','Both arrays must have the same length to be added.'],
+task:'Make <code>a</code>: 10 elements starting at 5 with step 5. Make <code>b</code>: 10 elements starting at 100 with step 10. Store the sum in <code>c</code>.',
+start:'import numpy as np\n',
+check:R`need("a","b","c")
+same("a",a,np.arange(5,55,5)); same("b",b,np.arange(100,200,10)); same("c",c,a+b)`,
+ans:R`import numpy as np
+a = np.arange(5, 55, 5)
+b = np.arange(100, 200, 10)
+c = a + b`},
 
-/* graphs */
-function frame(inner,xl,yl){return `<svg viewBox="0 0 385 275" role="img"><path d="M45 12V240H340" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="4" y="12">${yl}</text><text x="340" y="268" text-anchor="end">${xl}</text>${inner}</svg>`;}
-const X=v=>45+v*2.9,Y=v=>240-v*2.2;
-const ln=(x1,y1,x2,y2,c,dash)=>`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${c}" stroke-width="${dash?1:2.5}" ${dash?'stroke-dasharray="4 3"':''}/>`;
-const tx=(x,y,t,a='start')=>`<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
-const BLUE='#3b6fe0',RED='#e0513b',GRAY='#888';
-/* d = AD shift, s = SRAS shift. one=true: show a single state without the old curve */
-function adas({d=0,s=0,one=false}){
-  let g=ln(50,0,50,96,GRAY)+tx(X(50),Y(96)-2,'LRAS','middle');
-  const curve=(k,off,n)=>{const ad=k==='ad';
-    g+=ln(18+off,ad?82:18,82+off,ad?18:82,ad?BLUE:RED)+tx(X(82+off)+2,Y(ad?18:82)+(ad?12:-2),n);};
-  if(!one||!d)curve('ad',0,d?'AD1':'AD');
-  if(d)curve('ad',d,one?'AD':'AD2');
-  if(!one||!s)curve('sr',0,s?'SRAS1':'SRAS');
-  if(s)curve('sr',s,one?'SRAS':'SRAS2');
-  const pt=(x,y,e,p,q)=>{g+=ln(0,y,x,y,GRAY,1)+ln(x,0,x,y,GRAY,1)+`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="currentColor"/>`+tx(X(x)-6,Y(y)-7,e,'end')+tx(40,Y(y)+4,p,'end')+(q?tx(X(x),254,q,'middle'):'');};
-  const x=50+(d+s)/2,y=50+(d-s)/2,moved=d||s;
-  if(one){pt(x,y,'E','P',x===50?'':'Y');}
-  else{pt(50,50,moved?'E1':'E',moved?'P1':'P','');if(moved)pt(x,y,'E2','P2',Math.abs(x-50)<6?'':'Y2');if(moved&&Math.abs(x-50)<6&&x!==50)g+=tx(X(x)-4,268,'Y2','end');}
-  g+=tx(X(50),254,'Yf','middle');
-  return frame(g,'Real GDP (Y)','P');}
-function msG(){return frame(ln(40,0,40,90,BLUE)+tx(X(40),Y(90)-3,'MS1','middle')+ln(62,0,62,90,BLUE)+tx(X(62),Y(90)-3,'MS2','middle')+ln(15,85,90,15,RED)+tx(X(90),Y(15),'MD')+ln(0,61.7,40,61.7,GRAY,1)+ln(0,41.1,62,41.1,GRAY,1)+tx(40,Y(61.7)+4,'r1','end')+tx(40,Y(41.1)+4,'r2','end'),'Money','r');}
-function invG(){return frame(ln(12,85,88,15,BLUE)+tx(X(88),Y(15),'ID')+ln(0,66.6,32,66.6,GRAY,1)+ln(32,0,32,66.6,GRAY,1)+ln(0,33.4,68,33.4,GRAY,1)+ln(68,0,68,33.4,GRAY,1)+tx(40,Y(66.6)+4,'r1','end')+tx(40,Y(33.4)+4,'r2','end')+tx(X(32),254,'I1','middle')+tx(X(68),254,'I2','middle'),'Investment (I)','r');}
-const G={
- eq:['Long-run equilibrium',()=>adas({}),'AD, SRAS and LRAS meet. Economy at full employment.'],
- rec:['Recessionary gap',()=>adas({d:-24,one:true}),'Y is LEFT of Yf: output below potential, unemployment high.'],
- inf:['Inflationary gap',()=>adas({d:24,one:true}),'Y is RIGHT of Yf: economy overheated, prices high.'],
- expf:['Expansionary policy (closing recession)',()=>recFix(-24),'Start at E1 (recession). G↑/T↓ shifts AD right to E2 at Yf.'],
- conf:['Contractionary policy (closing inflation)',()=>recFix(24),'Start at E1 (overheated). G↓/T↑ shifts AD left to E2 at Yf.'],
- dp:['Demand-pull inflation',()=>adas({d:24}),'AD right: P↑ and Y↑.'],
- cp:['Cost-push inflation (stagflation)',()=>adas({s:-24}),'SRAS left: P↑ but Y↓.'],
- case:['Case study: oil shock + stimulus',()=>adas({d:18,s:-26}),'P rises a lot. Y falls slightly here; it depends on which shift is bigger.'],
- ms:['Money market: money supply rises',msG,'MS right → interest rate falls from r1 to r2.'],
- inv:['Investment demand',invG,'Interest rate falls r1→r2, investment rises I1→I2.']};
-function recFix(d0){
-  const x=50+d0/2,y=50+d0/2;
-  let g=ln(50,0,50,96,GRAY)+tx(X(50),Y(96)-2,'LRAS','middle')+ln(18,18,82,82,RED)+tx(X(82),Y(82)-3,'SRAS')
-   +ln(18+d0,82,82+d0,18,BLUE)+tx(X(82+d0),Y(18)+13,'AD1')+ln(18,82,82,18,BLUE)+tx(X(82),Y(18)+13,'AD2');
-  [[x,y,'E1','P1','Y1'],[50,50,'E2','P2','Yf']].forEach(([a,b,e,p,q])=>{g+=ln(0,b,a,b,GRAY,1)+ln(a,0,a,b,GRAY,1)+`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="currentColor"/>`+tx(X(a)-6,Y(b)-7,e,'end')+tx(40,Y(b)+4,p,'end')+tx(X(a),254,q,'middle');});
-  return frame(g,'Real GDP (Y)','P');}
-const TOPIC={eq:'AD–AS model: Long-run equilibrium',rec:'Fiscal Policy: Recessionary gap',inf:'Fiscal Policy: Inflationary gap',expf:'Expansionary policy (closing a recessionary gap)',conf:'Contractionary policy (closing an inflationary gap)',dp:'Inflation: Demand-pull',cp:'Inflation: Cost-push (Stagflation)',case:'Case Study: Econoland',ms:'Monetary Policy: Money supply and interest rate',inv:'Effect of interest rate on investment'};
-document.querySelectorAll('[data-graphs]').forEach(el=>el.innerHTML=el.dataset.graphs.split(',').map(k=>`<figure><h3>Topic: ${TOPIC[k]}</h3>${G[k][1]()}<figcaption><b>${G[k][0]}.</b> ${G[k][2]}</figcaption></figure>`).join(''));
+{id:'q3',tab:'Q3 randint',title:'Q3. Random arrays: mean, sum, min, max',
+text:`Using np.random.randint(start, end, size) create two arrays.
+A: an array with size of 15 and start is 10 and end is 100.
+B: an array with size of 15 and start is 20 and end is 90.
+You need to do the following.
+I. Compute mean, sum, min and max for each of the array and print them.
+II. Subtract mean of each array from the array and print them.
+Add both the original arrays.`,
+mean:`<code>randint</code> = random integers (whole numbers) from start up to end − 1. <b>mean</b> = average, <b>sum</b> = total, <b>min</b> = smallest, <b>max</b> = largest. Value minus mean shows how far above (+) or below (−) average each value is.`,
+use:`Creating practice or simulation data; summarising marks, sales or prices.`,
+steps:[
+['Create A and B. Your numbers change on every run because they are random. <code>np.random.seed(1)</code> would fix them.',R`import numpy as np
+A = np.random.randint(10, 100, 15)
+B = np.random.randint(20, 90, 15)
+print("A =", A)
+print("B =", B)`],
+['Part I. A loop prints the four results for each array, so you write them once.',R`for name, arr in [("A", A), ("B", B)]:
+    print(name, "mean:", arr.mean(), "sum:", arr.sum(), "min:", arr.min(), "max:", arr.max())`],
+['Part II. Broadcasting: one number (the mean) is subtracted from all 15 values.',R`A_c = A - A.mean()
+B_c = B - B.mean()
+print("A - mean:", A_c.round(2))
+print("B - mean:", B_c.round(2))`],
+['Add the <b>original</b> A and B, not the subtracted ones.',R`total = A + B
+print("A + B =", total)`]],
+traps:['It is <code>np.random.randint</code>, all lowercase.','With end = 100 the largest possible value is 99.'],
+task:'Make <code>A</code> (10 random integers with start 1, end 50) and <code>B</code> (10 random integers with start 50, end 100). Store mean of A in <code>mA</code>, A minus its mean in <code>A_c</code>, A + B in <code>total</code>.',
+start:'import numpy as np\n',
+check:R`need("A","B","mA","A_c","total")
+assert len(A)==10 and len(B)==10, "A and B need 10 values each"
+assert A.min()>=1 and A.max()<50, "A: use randint(1, 50, 10)"
+assert B.min()>=50 and B.max()<100, "B: use randint(50, 100, 10)"
+same("mA",mA,A.mean()); same("A_c",A_c,A-A.mean()); same("total",total,A+B)`,
+ans:R`import numpy as np
+A = np.random.randint(1, 50, 10)
+B = np.random.randint(50, 100, 10)
+mA = A.mean()
+A_c = A - mA
+total = A + B`},
 
-/* numericals */
-const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)],f=n=>Math.round(n*100)/100;
-const NUM={
- 'MV = PY':()=>{const M=R(2,9)*100,V=R(2,8),P=pick([2,4,5,8,10]),Yv=M*V/P,w=pick(['P','Y','V','M']);
-  const q={P:[`In an economy, M (Money supply) = ${M}, V (Velocity of money) = ${V} and Y (real output) = ${f(Yv)}. Using M × V = P × Y, find P (Price level).`,P,`P = MV/Y = ${M}×${V}/${f(Yv)} = ${P}`],Y:[`In an economy, M (Money supply) = ${M}, V (Velocity of money) = ${V} and P (Price level) = ${P}. Using M × V = P × Y, find Y (real output).`,Yv,`Y = MV/P = ${M}×${V}/${P} = ${f(Yv)}`],V:[`In an economy, M (Money supply) = ${M}, P (Price level) = ${P} and Y (real output) = ${f(Yv)}. Using M × V = P × Y, find V (Velocity of money).`,V,`V = PY/M = ${P}×${f(Yv)}/${M} = ${V}`],M:[`In an economy, V (Velocity of money) = ${V}, P (Price level) = ${P} and Y (real output) = ${f(Yv)}. Using M × V = P × Y, find M (Money supply).`,M,`M = PY/V = ${P}×${f(Yv)}/${V} = ${M}`]}[w];return q;},
- 'Inflation (%)':()=>{const m=R(8,18),y=R(2,6),v=pick([0,0,1,2,-1]);return[`Money supply grows ${m}%, V (Velocity of money) changes ${v}%, and real GDP (Gross Domestic Product) grows ${y}%. What is the inflation rate (%)?`,m+v-y,`%P = %M + %V − %Y = ${m} + (${v}) − ${y} = ${m+v-y}%`];},
- 'Multiplier':()=>{const c=pick([0.5,0.6,0.75,0.8,0.9]),g=R(1,9)*10,k=f(1/(1-c));return pick([[`The MPC (Marginal Propensity to Consume) is ${c}. Find the spending multiplier.`,k,`1/(1−${c}) = ${k}`],[`The MPC (Marginal Propensity to Consume) is ${c} and G (Government spending) rises by ${g}. What is the change in GDP (Gross Domestic Product)?`,f(k*g),`multiplier ${k} × ${g} = ${f(k*g)}`],[`The MPC (Marginal Propensity to Consume) is ${c} and taxes are cut by ${g}. What is the change in GDP (Gross Domestic Product)?`,f((k-1)*g),`tax multiplier = −${c}/(1−${c}) = −${f(k-1)}. ΔGDP = −${f(k-1)} × (−${g}) = +${f((k-1)*g)}`],[`An economy has a recessionary gap of ${f(k*g)} and the MPC (Marginal Propensity to Consume) is ${c}. How much must G (Government spending) rise to close the gap?`,g,`ΔG = gap / multiplier = ${f(k*g)}/${k} = ${g}`]]);},
- 'Money multiplier':()=>{const c=pick([5,10,20,25]),d=R(1,9)*100;return[`The CRR (Cash Reserve Requirement) is ${c}% and banks receive new reserves of ${d}. What is the maximum increase in money supply?`,d*100/c,`multiplier = 1/${c/100} = ${100/c}. ${100/c} × ${d} = ${d*100/c}`];},
- 'Y = C + I + G':()=>{const C=R(30,60)*10,I=R(10,30)*10,g=R(10,30)*10,a=R(5,20)*10,c=pick([0.5,0.6,0.75,0.8]),T=R(2,8)*10,n=R(-5,5)*10,eq=f((a-c*T+I+g)/(1-c));
-  return pick([[`C (Consumption) = ${C}, I (Investment) = ${I}, G (Government spending) = ${g} and NX (Net Exports) = ${n}. Find Y (GDP (Gross Domestic Product)).`,C+I+g+n,`Y = ${C}+${I}+${g}+(${n}) = ${C+I+g+n}`],[`In an economy with no foreign trade, Y (GDP (Gross Domestic Product)) = ${C+I+g}, C (Consumption) = ${C} and I (Investment) = ${I}. Find G (Government spending).`,g,`G = Y − C − I = ${C+I+g} − ${C} − ${I} = ${g}`],[`The consumption function is C (Consumption) = ${a} + ${c}(Y − T). T (Tax) = ${T}, I (Investment) = ${I} and G (Government spending) = ${g}. Find the equilibrium Y (GDP (Gross Domestic Product)).`,eq,`Y = ${a} + ${c}(Y−${T}) + ${I} + ${g} → ${f(1-c)}Y = ${f(a-c*T+I+g)} → Y = ${eq}`]]);},
- 'Taylor / FFR':()=>{const p=R(4,10),gap=R(-4,4),i=3+p+0.5*(p-4)+0.5*gap;return[`The inflation rate (inf) is ${p}% and the output gap (GAP) is ${gap}%. Using the Taylor rule (version 2), find the FFR (Federal Funds Rate) in percent.`,i,`FFR = 3 + ${p} + 0.5(${p}−4) + 0.5(${gap}) = ${i}%`];}};
-let cur,curType,streak=0;
-function newNum(){cur=NUM[curType]();$('#numQ').innerHTML=`<b>${curType}</b> — ${cur[0]} <br><small>Round to 2 decimals. Correct in a row: ${streak}</small>`;$('#numIn').value='';$('#numOut').innerHTML='';$('#numAns').hidden=false;}
-Object.keys(NUM).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{curType=k;streak=0;newNum();document.querySelectorAll('#numTypes button').forEach(x=>x.classList.toggle('on',x===b));};$('#numTypes').appendChild(b);});
-let answered=false;
-$('#numCheck').onclick=()=>{const raw=$('#numIn').value.replace(/[,%\s]/g,''),v=Number(raw);
-  if(!raw||isNaN(v)){$('#numOut').innerHTML='<div class="result fail">Type a number first.</div>';return;}
-  const ok=Math.abs(v-cur[1])<0.011;if(!cur.done){streak=ok?streak+1:0;cur.done=true;}
-  $('#numOut').innerHTML=`<div class="result ${ok?'pass':'fail'}">${ok?'✅ Correct!':'❌ Not yet.'} ${cur[2]}<br><small>Correct in a row: ${streak}${streak>=3?' — mastered 🎉':''}</small></div>`;};
-$('#numIn').onkeydown=e=>{if(e.key==='Enter')$('#numCheck').click();};
-$('#numSteps').onclick=()=>{cur.done=true;streak=0;$('#numOut').innerHTML=`<div class="result pass">${cur[2]}</div>`;};
-$('#numNext').onclick=newNum;
+{id:'q4',tab:'Q4 3×3',title:'Q4. Two 3×3 matrices',
+text:`Create two 3x3 matrices using np.random.randint(start, end, 9).reshape(3,3).
+Print the following.
+I. Sum of both the matrices.
+II. Difference of both the matrices.
+III. Product of both the matrices.
+IV. Compute Transpose for the product.
+V. Compute inverse for the product.
+Transpose = matrix.T
+Inverse = np.linalg.inv(matrix)`,
+mean:`<code>reshape(3,3)</code> turns 9 numbers in a line into 3 rows × 3 columns. <b>Matrix product</b> (<code>@</code>) = multiply a row of the first by a column of the second, then add.`,
+use:`Solving several equations together, weighted totals (quantity × price), and inside regression.`,
+steps:[
+['Make both matrices.',R`import numpy as np
+A = np.random.randint(1, 10, 9).reshape(3, 3)
+B = np.random.randint(1, 10, 9).reshape(3, 3)
+print("A =\n", A)
+print("B =\n", B)`],
+['I and II: sum and difference work position by position.',R`S = A + B
+D = A - B
+print("Sum =\n", S)
+print("Difference =\n", D)`],
+['III: <code>A @ B</code> (same as <code>np.dot(A, B)</code>) is the matrix product. <code>A * B</code> only multiplies matching positions.',R`P = A @ B
+print("Matrix product =\n", P)
+print("Element-wise (NOT the matrix product) =\n", A * B)`],
+['IV and V. A matrix whose determinant is 0 (singular) has no inverse, so check first.',R`PT = P.T
+print("Transpose =\n", PT)
+if round(np.linalg.det(P)) != 0:
+    PI = np.linalg.inv(P)
+    print("Inverse =\n", PI)
+    print("Check P @ inverse =\n", (P @ PI).round(2))
+else:
+    print("Determinant is 0, so no inverse. Run again.")`]],
+traps:['The paper spells it "resahpe" and "linlag". The correct words are <code>reshape</code> and <code>linalg</code>.','"Product" in matrix questions normally means <code>@</code>.'],
+task:'Use <code>A = np.array([[2,1,0],[1,3,1],[0,1,4]])</code> and <code>B = np.eye(3)*2</code>. Store sum in <code>S</code>, difference in <code>D</code>, matrix product in <code>P</code>, transpose of P in <code>PT</code>, inverse of P in <code>PI</code>.',
+start:'import numpy as np\n',
+check:R`need("A","B","S","D","P","PT","PI")
+a=np.array([[2,1,0],[1,3,1],[0,1,4]]); b=np.eye(3)*2
+same("A",A,a); same("B",B,b); same("S",S,a+b); same("D",D,a-b); same("P (use @)",P,a@b); same("PT",PT,(a@b).T); same("PI",PI,np.linalg.inv(a@b))`,
+ans:R`import numpy as np
+A = np.array([[2,1,0],[1,3,1],[0,1,4]])
+B = np.eye(3)*2
+S = A + B
+D = A - B
+P = A @ B
+PT = P.T
+PI = np.linalg.inv(P)`},
 
-/* quizzes: [question, correct, wrong, wrong, wrong, explanation, graph?] */
-const PARTS=[
-['Part 1 · Basics (easy)',[
-['AD stands for','Aggregate Demand','Average Demand','Annual Deficit','Automatic Demand','AD is total spending in the economy.'],
-['Which is correct?','AD = C + I + G + NX','AD = M × V + T','AD = C + S + T','AD = G − T','Four spenders: households, firms, government, foreigners.'],
-['The LRAS curve is','vertical at potential output','horizontal','downward sloping','upward sloping','In the long run output does not depend on the price level.'],
-['Inflation means','a continuous rise in the general price level','a rise in the price of one good','a fall in all prices','a rise in real output','It is the general level, and it keeps rising.'],
-['Disposable income is','income after taxes','income before taxes','government income','income that is saved','Yd = Y − T.'],
-['Real GDP differs from nominal GDP because it','removes the effect of price changes','includes imports','excludes government','is always larger','Real GDP measures quantity.'],
-['Which shifts SRAS to the left?','A rise in oil prices','A cut in income tax','Better technology','Higher government spending','Higher costs reduce supply.'],
-['Which shifts AD to the right?','A cut in taxes','A rise in interest rate','A fall in government spending','A fall in money supply','Lower tax → more disposable income → more C.']]],
-['Part 2 · Fiscal policy ⭐',[
-['Fiscal policy is conducted by','the government, using spending and taxes','the central bank, using interest rates','commercial banks, using loans','firms, using investment','Government = fiscal. Central bank = monetary.'],
-['The two basic tools of fiscal policy are','government spending and taxation','policy rate and CRR','OMO and money supply','exports and imports','G and T.'],
-['In a recessionary gap','real GDP is below potential GDP','real GDP is above potential GDP','prices rise very fast','unemployment is very low','Economy is down.'],
-['The correct cure for a recessionary gap is','raise G or cut T','cut G or raise T','raise the CRR','sell government securities','Expansionary policy.'],
-['The correct cure for an inflationary gap is','raise T or cut G','cut T and raise G','cut the policy rate','buy government securities','Contractionary policy; AD shifts left.'],
-['Discretionary fiscal policy means','a deliberate change in spending or taxes by government decision','changes that happen automatically','changes in interest rate','no action at all','By choice; needs legislation and implementation.'],
-['Which is an automatic stabiliser?','Unemployment benefits','A newly passed dam project','A new tax law','An SBP rate cut','It works without any new decision.'],
-['A budget deficit occurs when','G is greater than T','T is greater than G','G equals T','exports exceed imports','Government spends more than it collects.'],
-['Crowding out means','government borrowing raises interest rates and reduces private investment','too many people seek jobs','imports replace exports','taxes fall automatically','Government competes with firms for funds.'],
-['The delay in noticing an economic problem is the','recognition lag','implementation lag','impact lag','decision lag','Data arrives late.'],
-['Which sequence of lags is correct?','Recognition → Decision → Implementation → Impact','Impact → Recognition → Decision → Implementation','Decision → Recognition → Impact → Implementation','Recognition → Impact → Decision → Implementation','R-D-I-I.'],
-['A tax cut raises AD mainly because','disposable income rises, so consumption rises','government spending rises','money supply falls','exports fall','More money in pocket.'],
-['If MPC = 0.75, the spending multiplier is','4','0.25','3','1.33','1/(1−0.75) = 4.']]],
-['Part 3 · Monetary policy & inflation',[
-['Monetary policy in Pakistan is run by','the State Bank of Pakistan','the Ministry of Finance','Parliament','commercial banks','SBP is the central bank.'],
-['To increase money supply through OMO, SBP should','buy government securities','sell government securities','raise the CRR','raise the policy rate','Buy = money goes into banks.'],
-['A higher cash reserve requirement','reduces lending: contractionary','raises lending: expansionary','has no effect','cuts taxes','Banks must keep more, lend less.'],
-['Which is part of the monetary base?','Bank reserves held with SBP','Company shares','Real estate','Government spending','Base = currency + vault cash + reserves.'],
-['A rise in interest rate usually','lowers investment and raises unemployment','raises investment and growth','lowers unemployment','raises AD','Costly loans slow the economy.'],
-['Demand-pull inflation is caused by','aggregate demand rising faster than supply','higher oil prices','higher wages raising costs','a fall in money supply','Buyers pull prices up.'],
-['Cost-push inflation shows as','SRAS shifting left','AD shifting right','AD shifting left','LRAS shifting right','Costs push prices up.'],
-['Stagflation is','high inflation with falling output and high unemployment','low inflation with high growth','falling prices with recession','high growth with low unemployment','Stagnation + inflation.'],
-['The money targeting rule says the central bank should','grow money supply at a steady announced rate','change taxes every month','keep interest at zero','fix government spending','Friedman k-percent rule.'],
-['The Taylor rule is used to set the','policy interest rate','tax rate','exchange rate','wage rate','Based on inflation gap and output gap.'],
-['FFR stands for','Federal Funds Rate','Fiscal Finance Rule','Fixed Foreign Rate','Federal Fiscal Reserve','US overnight interbank rate.'],
-['In MV = PY, V means','velocity of money','value of goods','volume of output','variable cost','How often money changes hands.']]],
-['Part 4 · Tricky & complicated',[
-['Government raises G and taxes by the same amount (MPC = 0.8). GDP will','rise by that amount','not change','fall by that amount','rise by five times that amount','Balanced-budget multiplier = 1 (5 − 4).'],
-['For the same size, which raises GDP most?','An increase in government spending','A tax cut','A tax increase','Neither has any effect','Part of a tax cut is saved first.'],
-['MPC rises from 0.6 to 0.8. The spending multiplier','rises from 2.5 to 5','falls from 5 to 2.5','stays the same','rises from 1.6 to 1.8','1/0.4 = 2.5 and 1/0.2 = 5.'],
-['Which is NOT discretionary fiscal policy?','Tax revenue falling on its own during a recession','Parliament approving a road project','A new income tax cut','Cutting the development budget','That is an automatic stabiliser.'],
-['Heavy government borrowing for stimulus may be weakened by','crowding out of private investment','a lower interest rate','a higher money multiplier','a fall in public debt','Interest rises, I falls.'],
-['SRAS shifts left and AD shifts right together. What is certain?','The price level rises','Real GDP rises','Real GDP falls','The price level is unchanged','Both push P up; output effects oppose each other.'],
-['To fight cost-push inflation with contractionary policy, the cost is','even lower output and more unemployment','higher output','lower unemployment','faster growth','This is the policy dilemma.'],
-['Parliament approves a dam but building starts 8 months later. This is','implementation lag','recognition lag','impact lag','no lag','Decision made, action delayed.'],
-['Fiscal policy usually has a longer ____ lag than monetary policy.','decision','impact on exchange','velocity','price','Budgets need parliament.'],
-['If velocity is constant and money grows 10% while real output grows 10%, inflation is','0%','10%','20%','1%','%P = 10 + 0 − 10.'],
-['Money targeting fails mainly when','velocity is unstable','velocity is constant','output is measured','inflation is zero','The link between M and nominal GDP breaks.'],
-['Under the Taylor rule, a negative output gap (other things equal)','lowers the recommended rate','raises the recommended rate','has no effect','raises the inflation target','0.5 × negative number.'],
-['Inflation rises by 1 percentage point. The Taylor rule rate rises by','1.5 points','0.5 points','1 point','2 points','π counts once plus 0.5 in the gap.'],
-['An economy is overheating before an election and government cuts taxes. Result?','Inflationary gap widens','Recessionary gap opens','Inflation falls','AD shifts left','Expansionary policy at the wrong time.'],
-['SBP sells securities while government raises spending. The policies are','pulling in opposite directions','both expansionary','both contractionary','both fiscal','Monetary contractionary, fiscal expansionary.']]],
-['Part 5 · Graph test',[
-['What does this graph show?','Recessionary gap','Inflationary gap','Long-run equilibrium','Cost-push inflation','Output Y is left of Yf.',()=>adas({d:-24,one:true})],
-['Which fiscal policy fits this graph?','Raise T or cut G','Cut T or raise G','Do nothing: full employment','Cut T and raise G together','Output is right of Yf: inflationary gap.',()=>adas({d:24,one:true})],
-['What happened from E1 to E2?','Demand-pull inflation','Cost-push inflation','Deflation','Recession','AD moved right; P and Y both rose.',()=>adas({d:24})],
-['What happened from E1 to E2?','A negative supply shock','An increase in government spending','A tax cut','Better technology','SRAS moved left; P up, Y down.',()=>adas({s:-24})],
-['This movement is best explained by','a tax increase','a tax cut','higher government spending','a rise in oil price','AD moved left; P and Y both fell.',()=>adas({d:-24})],
-['Which policy moves the economy from E1 to E2 here?','Expansionary','Contractionary','Supply shock','Neutral','Recession closed by shifting AD right.',()=>recFix(-24)],
-['AD and SRAS both moved. The clearest result is','a much higher price level','a much higher real GDP','a lower price level','no change','Case-study situation.',()=>adas({d:18,s:-26})],
-['In this money market, SBP most likely','bought government securities','sold government securities','raised the CRR','raised the policy rate','MS right, interest rate down.',msG],
-['When r falls from r1 to r2, this graph shows investment','rising','falling','unchanged','becoming zero','Cheaper borrowing.',invG]]],
-['Part 6 · Numericals',[
-['M = 500, V = 4, Y = 1000. P = ?','2','0.5','8','4','500×4/1000 = 2.'],
-['M = 200, P = 5, Y = 160. V = ?','4','6.25','1.25','8','PY/M = 800/200.'],
-['MPC = 0.8 and G rises by 50. GDP rises by','250','200','40','50','Multiplier 5 × 50.'],
-['MPC = 0.8 and taxes are cut by 50. GDP rises by','200','250','40','50','Tax multiplier −4 × −50.'],
-['Recessionary gap is 600, MPC = 0.75. Required rise in G?','150','600','450','200','600 / 4.'],
-['C = 700, I = 200, G = 250, X = 100, imports = 150. Y = ?','1100','1400','1250','1150','700+200+250+(100−150).'],
-['C = 100 + 0.8Y, I = 150, G = 50, no tax. Equilibrium Y = ?','1500','300','1250','375','0.2Y = 300.'],
-['CRR = 20%, new reserves 100. Maximum money created?','500','20','100','2000','1/0.2 = 5.'],
-['Taylor rule (version 2): inflation 6%, output gap 0%. FFR?','10%','8%','6%','12%','3 + 6 + 0.5(6−4) + 0 = 10.'],
-['Taylor rule (version 2): inflation 4%, output gap −2%. FFR?','6%','8%','7%','4%','3 + 4 + 0 − 1 = 6.'],
-['Taylor rule (version 2): inflation 8%, output gap 3%. FFR?','14.5%','12.5%','16%','13%','3 + 8 + 2 + 1.5.'],
-['MPC = 0.75, G rises 200, investment falls 60. Net change in GDP?','560','800','140','740','4 × (200 − 60).'],
-['C = 160 + 0.6(Y − T), GDP = 1000, G rises 50. New GDP?','1125','1050','1250','1030','K = 2.5, so ΔY = 125.'],
-['Consumption rises 600 when income rises 1000. MPC = ?','0.6','0.4','1.67','6','ΔC / ΔY.']]],
-['Part 7 · Final mock (case study + mixed)',[
-['Econoland\'s oil cost surge mainly shifts','SRAS left','SRAS right','AD left','LRAS right','Business costs rise.'],
-['Its infrastructure bill and tax cut shift','AD right','AD left','SRAS left','money demand only','G↑ and C↑.'],
-['The stimulus is an example of','expansionary discretionary fiscal policy','contractionary monetary policy','an automatic stabiliser','open market operation','Government deliberately passed it.'],
-['Rising prices with rising unemployment in Econoland is','stagflation','deflationary gap','secular stagnation','full employment','Also types: cost-push.'],
-['The central bank wants to reduce inflation. It should','raise the policy rate','cut the policy rate','buy securities','cut the CRR','Accept some loss of output.'],
-['The main drawback of that action now is','unemployment may rise further','prices will rise faster','government spending rises','oil becomes cheaper','Trade-off.'],
-['Which would help both inflation and output?','Policies that raise aggregate supply','A larger tax cut','Printing more money','A higher CRR','Shifting SRAS right lowers P and raises Y.'],
-['The stimulus was timed badly because the economy was','already at full employment','in deep recession','facing deflation','without a central bank','Extra demand mostly raises prices.'],
-['Econoland inflation rises to 7% with output gap −1%. Taylor rule (version 2) FFR?','11%','10.5%','7%','9.5%','3 + 7 + 1.5 − 0.5.'],
-['The simple QTM predicts that doubling M with V and Y fixed will','double P','halve P','double Y','leave P unchanged','Direct proportion.']]]];
+{id:'q5',tab:'Q5 Load data',title:'Q5. Load the file "kk" with pandas',data:1,
+text:`Given is the data file named 'kk'.
+Upload the file in python using pandas.
+Show the first 5 rows.
+Show the last 10 rows.
+Show the detail of all variables in the data.
+Check if there is any missing value.
+If there are any missing value remove them.`,
+mean:`<b>pandas</b> is Python's table tool (like Excel in code). A table is called a <b>DataFrame</b>, usually named <code>df</code>. A <b>variable</b> = a column. A <b>missing value</b> = an empty cell, shown as <code>NaN</code> (Not a Number).`,
+use:`The first step of every data project: open the file, look at it, clean it.`,
+steps:[
+['Read the file. CSV (Comma Separated Values): <code>pd.read_csv</code>. Excel: <code>pd.read_excel("kk.xlsx")</code>. In Google Colab, first upload with <code>from google.colab import files; files.upload()</code>.',R`import pandas as pd
+df = pd.read_csv("kk.csv")`],
+['First 5 and last 10 rows.',R`print(df.head())
+print(df.tail(10))`],
+['"Detail of all variables": <code>info()</code> gives names, types and non-empty counts; <code>describe()</code> gives the statistics.',R`df.info()
+print(df.describe(include="all").T)`],
+['Count empty cells per column.',R`print(df.isnull().sum())
+print("Total missing:", df.isnull().sum().sum())`],
+['Remove rows that have any missing value, then check again.',R`df = df.dropna()
+print("Missing now:", df.isnull().sum().sum())
+print("Rows and columns:", df.shape)`]],
+traps:['<code>df.info()</code> needs brackets and prints by itself.','<code>df.dropna()</code> does nothing unless you save it: <code>df = df.dropna()</code>.','"File not found" means the name or extension is wrong, or the file is not uploaded.'],
+task:'Load <code>kk.csv</code> into <code>df</code>. Store the first 5 rows in <code>first</code>, last 10 in <code>last</code>, total number of missing values in <code>n_missing</code>. Then remove missing rows and keep the result in <code>df</code>.',
+start:'import pandas as pd\n',
+check:R`need("df","first","last","n_missing")
+o=pd.read_csv("kk.csv")
+assert first.equals(o.head()), "first should be the first 5 rows (before cleaning)"
+assert last.equals(o.tail(10)), "last should be the last 10 rows (before cleaning)"
+assert int(n_missing)==int(o.isnull().sum().sum()), "n_missing: use .isnull().sum().sum()"
+assert df.shape==o.dropna().shape, "df still needs dropna()"`,
+ans:R`import pandas as pd
+df = pd.read_csv("kk.csv")
+first = df.head()
+last = df.tail(10)
+n_missing = df.isnull().sum().sum()
+df = df.dropna()`},
 
-const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
-function scores(){const s=store.get();$('#scores').innerHTML='<div class="scroll"><table><tr><th>Part</th><th>Best score</th></tr>'+PARTS.map((p,i)=>`<tr><td>${p[0]}</td><td>${s[i]===undefined?'not done':s[i]+'% '+(s[i]>=80?'✅':'🔁')}</td></tr>`).join('')+'</table></div>';}
-function quiz(i,only){
-  const qs=shuffle(only||PARTS[i][1]).map(q=>({q,opts:shuffle(q.slice(1,5))}));
-  const box=$('#quiz');box.hidden=false;
-  box.innerHTML=`<h3>${PARTS[i][0]}${only?' — retry mistakes':''}</h3>`+qs.map((o,n)=>`<div class="q" id="q${n}">${o.q[6]?o.q[6]():''}<p>${n+1}. ${o.q[0]}</p>${o.opts.map((x,k)=>`<label><input type="radio" name="q${n}" value="${k}"> ${x}</label>`).join('')}<div class="why">💡 ${o.q[5]}</div></div>`).join('')+'<div id="res" aria-live="polite"></div><button class="go" id="submit">Show my result</button>';
-  $('#submit').onclick=()=>{
-    const ans=qs.map((o,n)=>box.querySelector(`input[name=q${n}]:checked`));
-    const left=ans.map((a,n)=>a?0:n+1).filter(Boolean);
-    if(left.length){$('#res').innerHTML=`<div class="result fail">Answer question(s) ${left.join(', ')} first.</div>`;return;}
-    const wrong=[];
-    qs.forEach((o,n)=>{const el=$('#q'+n);el.classList.add('graded');
-      el.querySelectorAll('label').forEach((l,k)=>{l.querySelector('input').disabled=true;
-        if(o.opts[k]===o.q[1])l.classList.add('right');else if(l.querySelector('input').checked)l.classList.add('wrong');});
-      if(o.opts[+ans[n].value]!==o.q[1])wrong.push(o.q);});
-    const got=qs.length-wrong.length,pc=Math.round(got/qs.length*100);
-    if(!only){const s=store.get();s[i]=Math.max(pc,s[i]||0);store.set(s);scores();}
-    $('#res').innerHTML=`<div class="result ${pc>=80?'pass':'fail'}"><b>Result: ${got}/${qs.length} (${pc}%)</b><br>${pc===100?'Perfect 🌟 Move to the next part.':pc>=80?'Good. Fix the few mistakes, then move on.':pc>=50?'Half way. Re-read the topic and retry.':'Go back to the lesson first, slowly. You can do it.'}<br><small>Green = correct answer. Scroll up to read explanations.</small></div><div class="row">${wrong.length?'<button id="retry">Retry my mistakes</button>':''}<button id="redo">Restart part</button>${i<PARTS.length-1?'<button class="go" id="nextp">Next part →</button>':''}</div>`;
-    $('#submit').hidden=true;
-    if(wrong.length)$('#retry').onclick=()=>quiz(i,wrong);
-    $('#redo').onclick=()=>quiz(i);
-    if($('#nextp'))$('#nextp').onclick=()=>quiz(i+1);
-    $('#res').scrollIntoView({block:'center'});
+{id:'q6',tab:'Q6 Statistics',title:'Q6. Group statistics, frequency, correlation, regression',data:1,
+text:`Compute mean, standard deviation for salary for male and female.
+Compute frequency and percentage for Gender, department and Education.
+Compute correlation for all the quantitative variables.
+Compute Regression taking salary as a dependent variable and rest of the quantitative variables as independent variables.`,
+mean:`<b>Quantitative</b> variables are numbers (Salary, Age). <b>Qualitative</b> variables are categories (Gender). <b>Frequency</b> = how many times each category appears. <b>Correlation</b> (−1 to +1) = how strongly two numbers move together. <b>Regression</b> = an equation that predicts the <b>DV (Dependent Variable)</b>, here Salary, from the <b>IVs (Independent Variables)</b>. <b>OLS (Ordinary Least Squares)</b> is the method that fits that equation.`,
+use:`Comparing pay of two groups, describing a survey, finding what is linked with salary, predicting it.`,
+steps:[
+['Load and clean again, so this code runs on its own.',R`import pandas as pd
+import statsmodels.api as sm
+df = pd.read_csv("kk.csv").dropna()`],
+['<code>groupby("Gender")</code> splits into Male and Female, then finds mean and SD of Salary for each.',R`print(df.groupby("Gender")["Salary"].agg(["mean", "std"]).round(2))`],
+['Frequency = <code>value_counts()</code>. Percentage = <code>value_counts(normalize=True) * 100</code>.',R`for col in ["Gender", "Department", "Education"]:
+    freq = df[col].value_counts()
+    pct = df[col].value_counts(normalize=True) * 100
+    print(pd.DataFrame({"Frequency": freq, "Percentage": pct.round(2)}), "\n")`],
+['Keep only number columns, then correlate. Near +1: rise together. Near −1: one rises, the other falls. Near 0: no linear link.',R`quant_df = df.select_dtypes(include="number")
+print(quant_df.corr().round(3))`],
+['X = IVs (every number column except Salary), y = DV. <code>add_constant</code> adds the intercept.',R`X = quant_df.drop(columns=["Salary"])
+y = quant_df["Salary"]
+X = sm.add_constant(X)
+model = sm.OLS(y, X).fit()
+print(model.summary())`],
+['How to read the result: <b>coef</b> (coefficient) = change in Salary when that IV rises by 1 and the others stay the same. <b>P&gt;|t|</b> (p-value) below 0.05 = significant. <b>R-squared</b> = share of salary differences the model explains.',R`print("R-squared:", round(model.rsquared, 3))
+print(model.params.round(2))
+print(model.pvalues.round(4))`]],
+traps:['Column names are case sensitive: <code>Salary</code> is not <code>salary</code>. Print <code>df.columns</code> to see them.','If your file has an ID or serial number column, drop it before correlation and regression.','Regression fails with missing values, so run <code>dropna()</code> first.'],
+task:'Load and clean <code>kk.csv</code>. Store salary mean and SD by gender in <code>g</code>, Department counts in <code>freq</code>, Department percentages in <code>pct</code>, correlation table in <code>corr</code>, fitted regression in <code>model</code>.',
+start:'import pandas as pd\nimport statsmodels.api as sm\n',
+check:R`need("g","freq","pct","corr","model")
+o=pd.read_csv("kk.csv").dropna(); q=o.select_dtypes("number")
+same("g",g[["mean","std"]].values,o.groupby("Gender")["Salary"].agg(["mean","std"]).values)
+same("freq",freq.sort_index().values,o["Department"].value_counts().sort_index().values)
+same("pct",pct.sort_index().values,(o["Department"].value_counts(normalize=True)*100).sort_index().values)
+same("corr",corr.values,q.corr().values)
+import statsmodels.api as _sm
+same("model",model.params.values,_sm.OLS(q["Salary"],_sm.add_constant(q.drop(columns="Salary"))).fit().params.values)`,
+ans:R`import pandas as pd
+import statsmodels.api as sm
+df = pd.read_csv("kk.csv").dropna()
+g = df.groupby("Gender")["Salary"].agg(["mean", "std"])
+freq = df["Department"].value_counts()
+pct = df["Department"].value_counts(normalize=True) * 100
+q = df.select_dtypes(include="number")
+corr = q.corr()
+model = sm.OLS(q["Salary"], sm.add_constant(q.drop(columns=["Salary"]))).fit()`},
+
+{id:'q7',tab:'Q7 Plots',title:'Q7. Scatter, line and heatmaps',
+text:`Q7a. Create an array using np.arange(1,11) and np.arange(5,15) and then develop scatter diagram and plot for them. Provide xlabel x. Provide ylabel y.
+Q7b. Using the same data, draw a line.
+Q7c. Produce a heatmap for the following five variables
+a = np.random.randint(5,15,100)
+b = np.random.randint(2,20,100)
+c = np.random.randint(8,90,100)
+Create a heatmap using matplotlib.
+Create a heatmap using seaborn.`,
+mean:`<b>Scatter</b> = one dot per pair (x, y). <b>Line plot</b> = the points joined. <b>Heatmap</b> = a coloured table; here it shows the correlation between variables, so the colour tells how strong each link is.`,
+use:`Scatter: relation between two numbers. Line: a trend, often over time. Heatmap: many correlations at a glance.`,
+steps:[
+['Q7a: the data and the scatter diagram.',R`import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+x = np.arange(1, 11)
+y = np.arange(5, 15)
+plt.scatter(x, y)
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Scatter diagram")
+plt.show()`],
+['Q7b: the same data as a line.',R`plt.plot(x, y)
+plt.xlabel("x")
+plt.ylabel("y")
+plt.title("Line plot")
+plt.show()`],
+['Q7c: the paper says five variables but gives only a, b, c. Add d and e yourself and write that you did. Then make the correlation table.',R`a = np.random.randint(5, 15, 100)
+b = np.random.randint(2, 20, 100)
+c = np.random.randint(8, 90, 100)
+d = np.random.randint(1, 50, 100)
+e = np.random.randint(10, 60, 100)
+data = pd.DataFrame({"a": a, "b": b, "c": c, "d": d, "e": e})
+corr = data.corr()`],
+['Heatmap with matplotlib: <code>imshow</code> draws the colours, <code>colorbar</code> is the scale, the ticks are the names.',R`plt.imshow(corr, cmap="coolwarm")
+plt.colorbar()
+plt.xticks(range(5), corr.columns)
+plt.yticks(range(5), corr.columns)
+plt.title("Heatmap (matplotlib)")
+plt.show()`],
+['Heatmap with seaborn: one line. <code>annot=True</code> writes the numbers.',R`plt.figure()
+sns.heatmap(corr, annot=True, cmap="coolwarm")
+plt.title("Heatmap (seaborn)")
+plt.show()`]],
+traps:['Without <code>plt.show()</code> between them, graphs can draw on top of each other.','It is <code>np.arange</code> (the paper has "arnage" once).'],
+task:'With <code>x = np.arange(1,11)</code> and <code>y = x**2</code>, draw a <b>scatter</b> diagram with x label "x" and y label "y".',
+start:'import numpy as np\nimport matplotlib.pyplot as plt\n',
+check:R`need("x","y")
+ax=need_fig().axes[0]
+assert len(ax.collections)>0, "Use plt.scatter(x, y)"
+pts=np.array(ax.collections[0].get_offsets())
+same("points",pts,np.c_[np.arange(1,11),np.arange(1,11)**2])
+assert ax.get_xlabel()=="x" and ax.get_ylabel()=="y", "Add plt.xlabel('x') and plt.ylabel('y')"`,
+ans:R`import numpy as np
+import matplotlib.pyplot as plt
+x = np.arange(1, 11)
+y = x**2
+plt.scatter(x, y)
+plt.xlabel("x")
+plt.ylabel("y")
+plt.show()`},
+
+{id:'q8',tab:'Q8 Bar',title:'Q8. Bar diagram of random genders',
+text:`Using the following code produce the data and then construct bar diagram using matplotlib.
+import random
+genders = random.choices(["Male", "Female"], weights=[4,8], k=120)`,
+mean:`<code>random.choices</code> picks 120 times from the list. <code>weights=[4,8]</code> means Female is twice as likely as Male. A <b>bar diagram</b> shows the count of each category.`,
+use:`Comparing counts of categories: gender, department, product.`,
+steps:[
+['Make the data exactly as given.',R`import random
+import pandas as pd
+import matplotlib.pyplot as plt
+genders = random.choices(["Male", "Female"], weights=[4, 8], k=120)`],
+['A list has no <code>value_counts()</code>, so change it to a pandas Series (one column) first.',R`genders = pd.Series(genders)
+count = genders.value_counts()
+print(count)`],
+['<code>plt.bar(names, heights)</code>: names are <code>count.index</code>, heights are <code>count.values</code>.',R`plt.bar(count.index, count.values, color=["tab:pink", "tab:blue"])
+plt.xlabel("Gender")
+plt.ylabel("Frequency")
+plt.title("Gender bar diagram")
+plt.show()`]],
+traps:['The extra example on the paper uses k=50; question 8 asks for <b>k=120</b>.'],
+task:'Make <code>colors = random.choices(["Red","Green","Blue"], k=60)</code>, store the counts in <code>count</code>, and draw a bar diagram.',
+start:'import random\nimport pandas as pd\nimport matplotlib.pyplot as plt\n',
+check:R`need("colors","count")
+assert len(colors)==60, "k should be 60"
+same("count",count.sort_index().values,pd.Series(list(colors)).value_counts().sort_index().values)
+ax=need_fig().axes[0]
+same("bar heights",sorted(p.get_height() for p in ax.patches),sorted(count.values))`,
+ans:R`import random
+import pandas as pd
+import matplotlib.pyplot as plt
+colors = random.choices(["Red","Green","Blue"], k=60)
+count = pd.Series(colors).value_counts()
+plt.bar(count.index, count.values)
+plt.show()`},
+
+{id:'q9',tab:'Q9 Data graphs',title:'Q9. Graphs from the kk data',data:1,
+text:`Using any of the libraries (matplotlib, seaborn) do the following.
+I. Develop bar diagram for all qualitative variables.
+II. Construct histogram for all quantitative variables.
+III. Using pairplot, develop a graph among all quantitative features.
+IV. Develop a scatter diagram between salary and performance.
+V. Develop a scatter diagram between salary and performance for both the gender on one graph.
+VI. For V, add regression line to the graph.
+VII. Produce a heatmap among all quantitative variables.`,
+mean:`<b>Bar</b> = counts of categories. <b>Histogram</b> = how a number is spread over ranges. <b>Pairplot</b> = scatter of every number with every other number. <code>hue="Gender"</code> = a different colour for each gender. <b>Regression line</b> = the straight line that best fits the dots.`,
+use:`Exploring data before any analysis: shape, outliers, group differences and relations.`,
+steps:[
+['Load, clean, and split the column names into categories and numbers.',R`import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+df = pd.read_csv("kk.csv").dropna()
+qual = df.select_dtypes(exclude="number").columns
+quant = df.select_dtypes(include="number").columns
+print("Qualitative:", list(qual))
+print("Quantitative:", list(quant))`],
+['I. A loop makes one bar diagram per qualitative variable.',R`for col in qual:
+    count = df[col].value_counts()
+    plt.figure(figsize=(5, 3))
+    plt.bar(count.index, count.values)
+    plt.title(col)
+    plt.show()`],
+['II. One histogram per quantitative variable.',R`for col in quant:
+    plt.figure(figsize=(5, 3))
+    plt.hist(df[col], bins=10, edgecolor="black")
+    plt.title(col)
+    plt.show()`],
+['III. Pairplot of all number columns.',R`sns.pairplot(df[quant], height=1.6)
+plt.show()`],
+['IV. Scatter of salary and performance.',R`plt.figure()
+plt.scatter(df["Performance"], df["Salary"])
+plt.xlabel("Performance")
+plt.ylabel("Salary")
+plt.show()`],
+['V. Both genders on one graph.',R`plt.figure()
+sns.scatterplot(data=df, x="Performance", y="Salary", hue="Gender")
+plt.show()`],
+['VI. <code>lmplot</code> = scatter plus a regression line for each gender.',R`sns.lmplot(data=df, x="Performance", y="Salary", hue="Gender")
+plt.show()`],
+['VII. Heatmap of the correlations.',R`plt.figure(figsize=(5, 4))
+sns.heatmap(df[quant].corr(), annot=True, cmap="coolwarm")
+plt.show()`]],
+traps:['A histogram is for numbers, a bar diagram is for categories.','Your file\'s columns may be named differently (for example "Performance_Score"). Check <code>df.columns</code>.'],
+task:'Load and clean <code>kk.csv</code> into <code>df</code> and draw a <b>histogram of Age</b> with 8 bins.',
+start:'import pandas as pd\nimport matplotlib.pyplot as plt\n',
+check:R`need("df")
+o=pd.read_csv("kk.csv").dropna()
+ax=need_fig().axes[0]
+assert len(ax.patches)==8, "Use bins=8"
+same("histogram",[p.get_height() for p in ax.patches],np.histogram(o["Age"],bins=8)[0])`,
+ans:R`import pandas as pd
+import matplotlib.pyplot as plt
+df = pd.read_csv("kk.csv").dropna()
+plt.hist(df["Age"], bins=8)
+plt.show()`}
+];
+
+const QUIZ={
+q1:[['axis=0 gives the mean of each…',['row','column','whole matrix'],1],['np.linalg.inv() works only on…',['square matrices','any matrix','1-D arrays'],0],['(value − mean) / SD is called…',['correlation','standardising (z-score)','transpose'],1],['The transpose of a 5×4 matrix has shape…',['5×4','4×5','4×4'],1]],
+q2:[['np.arange(2, 12, 2) gives…',['2 4 6 8 10','2 4 6 8 10 12','2 3 4 … 11'],0],['How many elements are in np.arange(1, 10)?',['10','9','11'],1],['Adding two arrays adds…',['position by position','joins them end to end','only the first values'],0]],
+q3:[['Largest value possible from randint(10, 100, 15):',['100','99','15'],1],['The third number in randint(20, 90, 15) is the…',['step','size (how many)','mean'],1],['A - A.mean() uses…',['broadcasting','regression','reshape'],0]],
+q4:[['The matrix product operator is…',['*','@','**'],1],['reshape(3,3) needs how many numbers?',['6','9','3'],1],['A matrix with determinant 0…',['has no inverse','has no transpose','cannot be added'],0]],
+q5:[['First 5 rows:',['df.head()','df.tail()','df.info()'],0],['Count missing values per column:',['df.dropna()','df.isnull().sum()','df.describe()'],1],['Remove missing rows:',['df = df.dropna()','df.isnull()','df.drop()'],0],['Last 10 rows:',['df.tail(10)','df.head(10)','df.last(10)'],0]],
+q6:[['Percentage of each category:',['value_counts(normalize=True)*100','value_counts()*100','describe()'],0],['The dependent variable here is…',['Age','Salary','Gender'],1],['A correlation of −0.9 means…',['weak link','strong opposite movement','no link'],1],['An IV is usually significant when its p-value is…',['below 0.05','above 0.5','equal to 1'],0],['sm.add_constant(X) adds the…',['intercept','error','DV'],0]],
+q7:[['Scatter diagram command:',['plt.plot','plt.scatter','plt.bar'],1],['The x-axis name is set with…',['plt.xlabel','plt.xticks','plt.title'],0],['annot=True in a heatmap…',['writes the numbers in the boxes','changes colours','adds a title'],0]],
+q8:[['weights=[4,8] makes Female…',['half as likely','twice as likely','certain'],1],['Before value_counts(), a list must become a…',['pandas Series','matrix','string'],0],['k=120 means…',['120 picks','weight 120','120 categories'],0]],
+q9:[['Graph for a qualitative variable:',['histogram','bar diagram','line'],1],['Separate colours by gender:',['hue="Gender"','color=2','split=True'],0],['Scatter with a regression line:',['sns.lmplot','sns.pairplot','plt.hist'],0],['Every number against every other:',['sns.pairplot','plt.bar','sns.countplot'],0]]
+};
+
+const CHEAT=[
+['import numpy as np','Numbers and matrices','Q1–Q4, Q7'],['import pandas as pd','Tables (DataFrame)','Q5–Q9'],['import matplotlib.pyplot as plt','Graphs','Q7–Q9'],['import seaborn as sns','Statistical graphs','Q7, Q9'],['import statsmodels.api as sm','Regression','Q6'],
+['np.array([[..],[..]])','Make a matrix','Q1'],['M.mean(axis=0), M.std(axis=0)','Column mean and SD','Q1'],['M.T','Transpose','Q1, Q4'],['np.linalg.inv(M) / np.linalg.pinv(M)','Inverse (square) / pseudo-inverse (not square)','Q1, Q4'],['np.arange(start, end, step)','Sequence, end not included','Q2, Q7'],['np.random.randint(start, end, size)','Random whole numbers, end not included','Q3, Q4, Q7'],['a.sum(), a.min(), a.max(), a.mean()','Total, smallest, largest, average','Q3'],['.reshape(3,3)','Change shape','Q4'],['A @ B','Matrix product','Q4'],
+['pd.read_csv() / pd.read_excel()','Open a file','Q5'],['df.head(), df.tail(10)','First / last rows','Q5'],['df.info(), df.describe()','Details and statistics','Q5'],['df.isnull().sum(), df.dropna()','Find / remove missing values','Q5'],['df.groupby("Gender")["Salary"].agg(["mean","std"])','Statistics per group','Q6'],['df["col"].value_counts(normalize=True)*100','Percentage','Q6'],['df.corr(numeric_only=True)','Correlation','Q6'],['sm.OLS(y, sm.add_constant(X)).fit().summary()','Regression','Q6'],
+['plt.scatter(x,y) / plt.plot(x,y)','Scatter / line','Q7, Q9'],['plt.bar(names, values) / plt.hist(values)','Bar / histogram','Q8, Q9'],['plt.imshow(corr); plt.colorbar()','Heatmap (matplotlib)','Q7'],['sns.heatmap(corr, annot=True)','Heatmap (seaborn)','Q7, Q9'],['sns.pairplot(df)','All pairs','Q9'],['sns.lmplot(data=df, x=, y=, hue=)','Scatter and regression line','Q9'],['plt.xlabel(), plt.ylabel(), plt.title(), plt.show()','Labels and display','Q7–Q9']];
+const ABBR=[['np','NumPy (Numerical Python)'],['pd','pandas'],['plt','pyplot (the matplotlib plotting part)'],['sns','seaborn'],['sm','statsmodels'],['df','DataFrame (data table)'],['SD / std','Standard Deviation'],['NaN','Not a Number (missing value)'],['CSV','Comma Separated Values'],['corr','Correlation'],['DV','Dependent Variable (what you predict)'],['IV','Independent Variable (what you predict with)'],['OLS','Ordinary Least Squares'],['coef','Coefficient'],['inv / pinv','Inverse / Pseudo-inverse'],['det','Determinant'],['linalg','Linear Algebra'],['randint','Random Integer'],['T','Transpose'],['MCQ','Multiple Choice Question']];
+
+const SETUP=R`
+import sys, io, traceback, warnings, base64
+warnings.filterwarnings("ignore")
+import numpy as np, pandas as pd, matplotlib
+matplotlib.use("agg")
+import matplotlib.pyplot as plt
+plt.show = lambda *a, **k: (plt.figure() if plt.gcf().axes else None) and None
+pd.set_option("display.width", 110); pd.set_option("display.max_columns", 20)
+def _sample():
+    r = np.random.default_rng(7); n = 120
+    gender = r.choice(["Male","Female"], n)
+    dept = r.choice(["HR","Finance","Marketing","IT"], n)
+    edu = r.choice(["Bachelors","Masters","PhD"], n, p=[.55,.35,.1])
+    age = r.integers(22, 58, n)
+    exp = np.clip(age - 22 - r.integers(0, 6, n), 0, None)
+    perf = r.integers(40, 100, n)
+    sal = (30000 + 1800*exp + 400*perf + r.normal(0, 6000, n)).round(-2)
+    d = pd.DataFrame({"Gender":gender,"Department":dept,"Education":edu,"Age":age.astype(float),"Experience":exp,"Performance":perf,"Salary":sal})
+    for col, rows in [("Age",[3,40]),("Salary",[11,77]),("Education",[25])]:
+        d.loc[rows, col] = np.nan
+    d.to_csv("kk.csv", index=False)
+_sample()
+def _need(ns):
+    def need(*names):
+        for n in names:
+            assert n in ns, "Create a variable called " + n
+    return need
+def same(name, got, want):
+    g = np.asarray(got); w = np.asarray(want)
+    assert g.shape == w.shape and np.allclose(g.astype(float), w.astype(float)), name + " is not correct yet"
+def need_fig():
+    nums = [i for i in plt.get_fignums() if plt.figure(i).axes]
+    assert nums, "No graph was drawn"
+    return plt.figure(nums[-1])
+def _run(code, check=""):
+    plt.close("all")
+    ns = {"__name__": "__main__"}
+    buf = io.StringIO(); old = sys.stdout; sys.stdout = buf
+    ok = True; msg = ""
+    try:
+        exec(code, ns)
+    except BaseException:
+        ok = False; msg = traceback.format_exc(limit=-1)
+    sys.stdout = old
+    if ok and check:
+        ns.update(need=_need(ns), same=same, need_fig=need_fig, np=np, pd=pd)
+        try:
+            exec(check, ns)
+        except AssertionError as e:
+            ok = False; msg = str(e)
+        except BaseException as e:
+            ok = False; msg = type(e).__name__ + ": " + str(e)
+    imgs = []
+    for i in plt.get_fignums():
+        if not plt.figure(i).axes:
+            continue
+        b = io.BytesIO(); plt.figure(i).savefig(b, format="png", dpi=90, bbox_inches="tight")
+        imgs.append(base64.b64encode(b.getvalue()).decode())
+    plt.close("all")
+    return [ok, buf.getvalue(), msg, imgs]
+`;
+
+let pyP=null;
+const say=t=>document.getElementById('status').textContent=t;
+function python(){
+  if(!pyP) pyP=(async()=>{
+    say('Loading Python… (up to a minute the first time)');
+    let base='';
+    for(const host of ['cdn','fastly','gcore']){
+      const url='https://'+host+'.jsdelivr.net/pyodide/v0.27.7/full/';
+      const ok=await new Promise(done=>{const s=document.createElement('script');s.src=url+'pyodide.js';s.onload=()=>done(true);s.onerror=()=>{s.remove();done(false)};document.head.appendChild(s)});
+      if(ok){base=url;break}
+    }
+    if(!base) throw new Error('Could not download Python. Check your internet and press the button again.');
+    const py=await loadPyodide({indexURL:base});
+    say('Loading NumPy, pandas, matplotlib, seaborn, statsmodels…');
+    await py.loadPackage(['numpy','pandas','matplotlib','statsmodels','micropip']);
+    await py.runPythonAsync('import micropip\nawait micropip.install(["seaborn","openpyxl"])');
+    py.runPython(SETUP);
+    say('Python is ready.');
+    return py;
+  })().catch(e=>{pyP=null;say(e.message);throw e});
+  return pyP;
+}
+async function run(code,check){
+  const py=await python();
+  const f=py.globals.get('_run');
+  const p=f(code,check||'');
+  const r=p.toJs();p.destroy();f.destroy();
+  return {ok:r[0],out:r[1],msg:r[2],imgs:r[3]};
+}
+
+const el=(t,a={},...kids)=>{const e=document.createElement(t);for(const k in a){if(k==='html')e.innerHTML=a[k];else if(k.startsWith('on'))e[k]=a[k];else e.setAttribute(k,a[k])}e.append(...kids);return e};
+const store={get(k){try{return localStorage.getItem('prep_'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('prep_'+k,v)}catch(e){}}};
+function editor(code,label,check,done){
+  const ta=el('textarea',{rows:Math.max(5,Math.min(22,code.split('\n').length+1)),spellcheck:'false','aria-label':label});
+  ta.value=code;
+  ta.onkeydown=e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();ta.setRangeText('    ',ta.selectionStart,ta.selectionEnd,'end')}};
+  const out=el('div',{class:'out'});
+  const btn=el('button',{class:'run'},label);
+  btn.onclick=async()=>{
+    btn.disabled=true;out.replaceChildren(el('p',{},'Running… (the first run loads Python, please wait)'));
+    try{
+      const r=await run(ta.value,check);
+      out.replaceChildren();
+      if(check)out.append(el('p',{class:r.ok?'ok':'no'},r.ok?'✓ Correct!':'✗ Not yet: '+r.msg));
+      else if(!r.ok)out.append(el('pre',{class:'no'},r.msg));
+      if(r.out)out.append(el('pre',{},r.out));
+      r.imgs.forEach(i=>out.append(el('img',{src:'data:image/png;base64,'+i,alt:'Graph output'})));
+      if(check&&done)done(r.ok);
+    }catch(e){out.replaceChildren(el('p',{class:'no'},e.message))}
+    btn.disabled=false;
   };
-  document.querySelectorAll('#parts button').forEach((b,k)=>b.classList.toggle('on',k===i));
-  box.scrollIntoView();scrollBy(0,-70);}
-PARTS.forEach((p,i)=>{const b=document.createElement('button');b.textContent=`${p[0]} (${p[1].length})`;b.onclick=()=>quiz(i);$('#parts').appendChild(b);});
-scores();
+  return el('div',{},ta,el('div',{class:'row'},btn),out);
+}
+const card=(...k)=>el('div',{class:'card'},...k);
+const h=t=>el('h3',{},t);
 
-/* flashcards */
-const CARDS=[['Define fiscal policy','Use of government spending and taxation by the government to control the economy.'],['Two basic fiscal tools','Government spending (G)\nTaxation (T)'],['Recessionary gap','Real GDP < potential GDP\nHigh unemployment, low demand'],['Inflationary gap','Real GDP > potential GDP\nPrices rising fast'],['Expansionary fiscal policy','G↑, T↓ → AD right'],['Contractionary fiscal policy','G↓, T↑ → AD left'],['Discretionary fiscal policy','Deliberate decision to change spending or taxes: deliberate, legislate, implement.'],['Automatic stabilisers','Progressive tax, unemployment benefits'],['4 policy lags','Recognition\nDecision\nImplementation\nImpact'],['Spending multiplier','1 / (1 − MPC)'],['Tax multiplier','−MPC / (1 − MPC)'],['Crowding out','Government borrowing → interest↑ → private investment↓'],['QTM equation','M × V = P × Y'],['QTM conclusion','Money grows faster than output → inflation'],['3 monetary instruments','Policy rate\nOpen market operations\nCash reserve requirement'],['SBP buys T-bills','Money supply rises (expansionary)'],['Monetary base','Currency in circulation + vault cash + reserves with SBP'],['Money targeting rule','Grow money at a fixed rate:\ninflation target + real growth − velocity growth'],['Taylor rule (version 2)','FFR = 3 + inf + 0.5(inf − 4) + 0.5(GAP)'],['Output gap formula','(Actual − Potential) / Potential × 100'],['Demand-pull inflation','AD shifts right: P↑, Y↑'],['Cost-push inflation','SRAS shifts left: P↑, Y↓'],['Stagflation','High inflation + falling output + rising unemployment'],['Interest rate rises','Investment↓, unemployment↑, growth↓, inflation↓'],['National income identity','Y = C + I + G + NX']];
-let deck,done;
-function restart(){deck=shuffle(CARDS);done=0;card();}
-let back=false;
-function card(){back=false;const c=deck[0];$('#flash').textContent=c?c[0]:'🎉 All cards done!';$('#cardInfo').textContent=`Known ${done}/${CARDS.length}. Say the answer aloud, then tap the card.`;}
-const flip=()=>{if(!deck[0])return;back=!back;$('#flash').textContent=deck[0][back?1:0];};
-$('#flash').onclick=flip;$('#flash').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}};
-$('#knew').onclick=()=>{if(deck.shift())done++;card();};
-$('#again').onclick=()=>{if(deck[0])deck.push(deck.shift());card();};
-$('#restart').onclick=restart;
-restart();show('start');
+function uploadCard(){
+  const inp=el('input',{type:'file',accept:'.csv,.xlsx','aria-label':'Upload your kk file'});
+  inp.onchange=async()=>{
+    const f=inp.files[0];if(!f)return;
+    try{
+      const py=await python();
+      const x=/\.xlsx$/i.test(f.name);
+      py.FS.writeFile(x?'kk.xlsx':'kk.csv',new Uint8Array(await f.arrayBuffer()));
+      if(x)py.runPython('pd.read_excel("kk.xlsx").to_csv("kk.csv", index=False)');
+      say('Your file is loaded as kk.csv. It stays in your browser.');
+    }catch(e){say('Could not read that file: '+e.message.split('\n').filter(Boolean).pop())}
+  };
+  return card(h('Data file'),el('p',{},'The real kk file is not included, so this page uses a sample kk.csv (120 made-up employees). Upload your own file to run the code on it. Column names must match the code.'),inp);
+}
+
+function qView(q){
+  const question=card(h('Question'),el('div',{},q.text));question.classList.add('q');
+  const v=[el('h2',{},q.title),question,card(h('Meaning'),el('p',{html:q.mean}),h('Where to use it'),el('p',{html:q.use}))];
+  if(q.data)v.push(uploadCard());
+  const steps=card(h('Step by step'));
+  q.steps.forEach(([ex,code],i)=>steps.append(el('div',{class:'step'},el('p',{html:'<b>Step '+(i+1)+'.</b> '+ex}),el('pre',{},code))));
+  v.push(steps,card(h('Exam traps'),el('ul',{html:q.traps.map(t=>'<li>'+t+'</li>').join('')})));
+  v.push(card(h('Full answer: run it and change it'),editor(q.steps.map(s=>s[1]).join('\n\n'),'▶ Run')));
+  const test=editor(q.start,'✓ Check my code',q.check,ok=>{if(ok){store.set('done_'+q.id,'1');tabs()}});
+  const sol=el('pre',{},q.ans);sol.hidden=true;
+  const show=el('button',{onclick:()=>sol.hidden=!sol.hidden},'Show / hide one answer');
+  v.push(card(h('Live test: your turn'),el('p',{html:q.task}),test,el('div',{class:'row'},show),sol));
+  v.push(quiz(q.id));
+  return v;
+}
+function quiz(id){
+  const qs=QUIZ[id],c=card(h('Quick MCQs (Multiple Choice Questions)'));
+  qs.forEach(([t,o],i)=>{const d=el('div',{class:'step'},el('p',{},(i+1)+'. '+t));o.forEach((x,j)=>d.append(el('label',{class:'opt'},el('input',{type:'radio',name:id+'_'+i,value:j}),' '+x)));c.append(d)});
+  const res=el('p',{},store.get('quiz_'+id)?'Last score: '+store.get('quiz_'+id):'');
+  const b=el('button',{class:'run'},'Show my result');
+  b.onclick=()=>{
+    const picks=qs.map((_,i)=>c.querySelector('input[name="'+id+'_'+i+'"]:checked'));
+    if(picks.some(p=>!p)){res.className='no';res.textContent='Answer every question first.';return}
+    let s=0;const wrong=[];
+    qs.forEach((q,i)=>{if(+picks[i].value===q[2])s++;else wrong.push((i+1)+': '+q[1][q[2]])});
+    const txt=s+'/'+qs.length;store.set('quiz_'+id,txt);
+    res.className=s===qs.length?'ok':'no';
+    res.textContent='Result: '+txt+(wrong.length?'. Correct answers → '+wrong.join(' | '):'. All correct!');
+  };
+  c.append(el('div',{class:'row'},b),res);return c;
+}
+function startView(){
+  return [el('h2',{},'How to use this'),
+    card(el('ol',{html:'<li>Open a question tab (Q1 to Q9). Read <b>Meaning</b> and <b>Where to use it</b>.</li><li>Go through the steps, then press <b>▶ Run</b> on the full answer.</li><li>Do the <b>Live test</b> without looking. A ✓ appears on the tab when your code is correct.</li><li>Finish the quick MCQs, then revise the <b>Cheat sheet</b>.</li>'})),
+    card(h('Which tool for which question?'),el('div',{class:'scroll',html:'<table><tr><th>If the question says…</th><th>Use</th></tr><tr><td>matrix, transpose, inverse, arange, randint</td><td>NumPy</td></tr><tr><td>upload file, head, tail, missing, frequency</td><td>pandas</td></tr><tr><td>scatter, line, bar, histogram</td><td>matplotlib</td></tr><tr><td>pairplot, heatmap, hue, regression line</td><td>seaborn</td></tr><tr><td>regression summary</td><td>statsmodels</td></tr></table>'}))];
+}
+function cheatView(){
+  const tbl=(head,rows)=>el('div',{class:'scroll',html:'<table><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map((x,i)=>'<td>'+(i===0?'<code>'+x+'</code>':x)+'</td>').join('')+'</tr>').join('')+'</table>'});
+  return [el('h2',{},'Cheat sheet'),card(h('Commands'),tbl(['Code','Meaning','Where'],CHEAT)),card(h('Abbreviations (full forms)'),tbl(['Short','Full form'],ABBR))];
+}
+function playView(){
+  return [el('h2',{},'Free playground'),uploadCard(),card(h('Write any Python'),editor('import pandas as pd\ndf = pd.read_csv("kk.csv")\nprint(df.columns.tolist())\nprint(df.head())','▶ Run'))];
+}
+const PAGES=[{id:'start',tab:'Start',make:startView},...Q.map(q=>({id:q.id,tab:q.tab,make:()=>qView(q)})),{id:'cheat',tab:'Cheat sheet',make:cheatView},{id:'play',tab:'Playground',make:playView}];
+const made={};let cur='start';
+function tabs(){
+  document.getElementById('tabs').replaceChildren(...PAGES.map(p=>el('button',{class:p.id===cur?'on':'',onclick:()=>go(p.id)},p.tab+(store.get('done_'+p.id)?' ✓':''))));
+}
+function go(id){
+  if(!PAGES.some(p=>p.id===id))id='start';
+  cur=id;
+  if(!made[id]){made[id]=el('section',{},...PAGES.find(p=>p.id===id).make());document.getElementById('main').append(made[id])}
+  for(const k in made)made[k].hidden=k!==id;
+  history.replaceState(null,'','#'+id);tabs();scrollTo(0,0);
+}
+go(location.hash.slice(1));
 </script>
 </body>
 </html>
